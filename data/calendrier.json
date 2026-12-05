@@ -1,0 +1,174 @@
+{
+    "_lisez_moi": [
+        "Calendrier des jours fériés et du Ramadan, à tenir à jour À LA MAIN (aucune donnée n'est récupérée sur Internet).",
+        "fixes : fêtes à date fixe, chaque année (MM-JJ).",
+        "annees : fêtes religieuses (dates lunaires) et Ramadan, année par année. Les dates sont approximatives (± 1 à 2 jours) tant que confirme = false : corrigez-les dès l'annonce officielle du ministère des Habous et des Affaires islamiques, puis passez confirme à true.",
+        "a_verifier = true : statut de jour férié à confirmer.",
+        "horaires : horaires de l'administration affichés aux usagers ; ceux du Ramadan sont fixés chaque année par circulaire (à confirmer).",
+        "Le même fichier existe dans l'ERP Idarati (resources/calendrier/jours-feries.json) : modifiez les deux.",
+        "bandeau.actif = false : ne plus afficher la pastille des fêtes et du Ramadan sur le portail."
+    ],
+    "fixes": [
+        {
+            "jour": "01-01",
+            "fr": "Nouvel An",
+            "ar": "رأس السنة الميلادية",
+            "type": "nationale"
+        },
+        {
+            "jour": "01-11",
+            "fr": "Manifeste de l'Indépendance",
+            "ar": "ذكرى تقديم وثيقة الاستقلال",
+            "type": "nationale"
+        },
+        {
+            "jour": "01-14",
+            "fr": "Nouvel An amazigh",
+            "ar": "رأس السنة الأمازيغية",
+            "type": "nationale"
+        },
+        {
+            "jour": "05-01",
+            "fr": "Fête du Travail",
+            "ar": "عيد الشغل",
+            "type": "nationale"
+        },
+        {
+            "jour": "07-30",
+            "fr": "Fête du Trône",
+            "ar": "عيد العرش",
+            "type": "nationale"
+        },
+        {
+            "jour": "08-14",
+            "fr": "Allégeance d'Oued Eddahab",
+            "ar": "ذكرى استرجاع إقليم وادي الذهب",
+            "type": "nationale"
+        },
+        {
+            "jour": "08-20",
+            "fr": "Révolution du Roi et du Peuple",
+            "ar": "ذكرى ثورة الملك والشعب",
+            "type": "nationale"
+        },
+        {
+            "jour": "08-21",
+            "fr": "Fête de la Jeunesse",
+            "ar": "عيد الشباب",
+            "type": "nationale"
+        },
+        {
+            "jour": "10-31",
+            "fr": "Fête de l'Unité",
+            "ar": "عيد الوحدة",
+            "type": "nationale",
+            "a_verifier": true
+        },
+        {
+            "jour": "11-06",
+            "fr": "Marche Verte",
+            "ar": "ذكرى المسيرة الخضراء",
+            "type": "nationale"
+        },
+        {
+            "jour": "11-18",
+            "fr": "Fête de l'Indépendance",
+            "ar": "عيد الاستقلال",
+            "type": "nationale"
+        }
+    ],
+    "annees": {
+        "2026": {
+            "ramadan": {
+                "debut": "2026-02-18",
+                "fin": "2026-03-19",
+                "confirme": false
+            },
+            "religieuses": [
+                {
+                    "debut": "2026-03-20",
+                    "jours": 2,
+                    "fr": "Aïd al-Fitr",
+                    "ar": "عيد الفطر",
+                    "voeux": "عيد مبارك سعيد",
+                    "confirme": false
+                },
+                {
+                    "debut": "2026-05-27",
+                    "jours": 2,
+                    "fr": "Aïd al-Adha",
+                    "ar": "عيد الأضحى",
+                    "voeux": "عيد مبارك سعيد",
+                    "confirme": false
+                },
+                {
+                    "debut": "2026-06-16",
+                    "jours": 1,
+                    "fr": "Nouvel An de l'Hégire",
+                    "ar": "فاتح محرم",
+                    "confirme": false
+                },
+                {
+                    "debut": "2026-08-25",
+                    "jours": 2,
+                    "fr": "Aïd al-Mawlid",
+                    "ar": "عيد المولد النبوي",
+                    "confirme": false
+                }
+            ]
+        },
+        "2027": {
+            "ramadan": {
+                "debut": "2027-02-08",
+                "fin": "2027-03-09",
+                "confirme": false
+            },
+            "religieuses": [
+                {
+                    "debut": "2027-03-10",
+                    "jours": 2,
+                    "fr": "Aïd al-Fitr",
+                    "ar": "عيد الفطر",
+                    "voeux": "عيد مبارك سعيد",
+                    "confirme": false
+                },
+                {
+                    "debut": "2027-05-17",
+                    "jours": 2,
+                    "fr": "Aïd al-Adha",
+                    "ar": "عيد الأضحى",
+                    "voeux": "عيد مبارك سعيد",
+                    "confirme": false
+                },
+                {
+                    "debut": "2027-06-06",
+                    "jours": 1,
+                    "fr": "Nouvel An de l'Hégire",
+                    "ar": "فاتح محرم",
+                    "confirme": false
+                },
+                {
+                    "debut": "2027-08-15",
+                    "jours": 2,
+                    "fr": "Aïd al-Mawlid",
+                    "ar": "عيد المولد النبوي",
+                    "confirme": false
+                }
+            ]
+        }
+    },
+    "horaires": {
+        "normal": {
+            "fr": "Du lundi au vendredi, de 8 h 30 à 16 h 30",
+            "ar": "من الاثنين إلى الجمعة، من 08:30 إلى 16:30"
+        },
+        "ramadan": {
+            "fr": "Pendant le Ramadan, de 9 h à 15 h",
+            "ar": "خلال شهر رمضان، من 09:00 إلى 15:00",
+            "confirme": false
+        }
+    },
+    "bandeau": {
+        "actif": true
+    }
+}
