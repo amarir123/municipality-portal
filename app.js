@@ -1124,24 +1124,121 @@ window.closeComplaintModal = function() {
     }
 };
 
-window.submitCitizenComplaint = function(e) {
+// Les réclamations partent au relais (relais/api.php, chez l'hébergeur) ; Idarati, chez la commune, vient les y chercher.
+// Avant, elles restaient dans le navigateur du citoyen (localStorage) et n'arrivaient jamais à la commune.
+window.RELAIS_RECLAMATIONS_URL = window.RELAIS_RECLAMATIONS_URL || 'relais/api.php';
+
+const RECLAMATION_STATUTS = { nouvelle: 'متوصل بها', en_cours: 'في طور المعالجة', traitee: 'تمت المعالجة', rejetee: 'مرفوضة' };
+const RECLAMATION_CHAMPS = {
+    nom: 'الاسم الكامل', telephone: 'رقم الهاتف (9 أرقام على الأقل)', email: 'البريد الإلكتروني', categorie: 'التصنيف',
+    objet: 'عنوان الموضوع', message: 'التفاصيل (10 أحرف على الأقل)', fichier: 'المرفق (PDF أو JPG أو PNG، 5 ميغا كحد أقصى)',
+    consentement: 'الموافقة على معالجة المعطيات',
+};
+
+function echapperHtml(v) {
+    return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function appelRelais(action, formData) {
+    let reponse;
+    try {
+        reponse = await fetch(window.RELAIS_RECLAMATIONS_URL + '?action=' + action, { method: 'POST', body: formData });
+    } catch (e) {
+        return { ok: false, erreur: 'reseau' };
+    }
+    try {
+        return await reponse.json();
+    } catch (e) {
+        return { ok: false, erreur: 'reseau' };
+    }
+}
+
+function messageErreurRelais(r) {
+    if (r.erreur === 'champs_invalides') {
+        return 'يرجى التحقق من: ' + (r.champs || []).map((c) => RECLAMATION_CHAMPS[c] || c).join('، ');
+    }
+    if (r.erreur === 'trop_de_demandes') return 'عدد كبير من المحاولات. يرجى إعادة المحاولة بعد قليل.';
+    if (r.erreur === 'introuvable') return 'رقم الشكاية أو رمز التتبع غير صحيح.';
+    return 'الخدمة غير متاحة حاليا. يرجى إعادة المحاولة لاحقا أو الاتصال بالجماعة.';
+}
+
+window.submitCitizenComplaint = async function(e) {
     e.preventDefault();
-    if (!window.agadirDB) return;
+    const form = document.getElementById('complaintForm');
+    const erreur = document.getElementById('cmpError');
+    const bouton = document.getElementById('cmpSubmit');
+    erreur.style.display = 'none';
+    if (!document.getElementById('cmpConsent').checked) {
+        erreur.textContent = 'يرجى الموافقة على معالجة المعطيات لإرسال الشكاية.';
+        erreur.style.display = 'block';
+        return;
+    }
+    bouton.disabled = true;
+    const r = await appelRelais('deposer', new FormData(form));
+    bouton.disabled = false;
+    if (!r.ok) {
+        erreur.textContent = messageErreurRelais(r);
+        erreur.style.display = 'block';
+        return;
+    }
+    form.style.display = 'none';
+    const res = document.getElementById('complaintResult');
+    res.style.display = 'block';
+    res.innerHTML = `
+        <div style="font-size: 2rem;">✅</div>
+        <h4 style="color: var(--primary-color); margin: 8px 0;">تم تسجيل شكايتكم</h4>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">احتفظوا بالرقم والرمز: هما ضروريان لتتبع الشكاية، ولن يظهر الرمز مرة أخرى.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0;">
+            <div style="background: #f8fafc; border-radius: 8px; padding: 12px;"><div style="font-size: 0.8rem; color: var(--text-muted);">رقم الشكاية</div><div dir="ltr" style="font-family: monospace; font-size: 1.25rem; font-weight: 700;">${echapperHtml(r.numero)}</div></div>
+            <div style="background: #f8fafc; border-radius: 8px; padding: 12px;"><div style="font-size: 0.8rem; color: var(--text-muted);">رمز التتبع</div><div dir="ltr" style="font-family: monospace; font-size: 1.25rem; font-weight: 700; letter-spacing: 2px;">${echapperHtml(r.code)}</div></div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ طباعة</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="resetComplaintForm()">إيداع شكاية أخرى</button>`;
+    if (typeof showQuickToast === 'function') showQuickToast(`تم تسجيل الشكاية برقم: ${r.numero}`);
+};
 
-    const data = {
-        name: document.getElementById('cmpName').value,
-        phone: document.getElementById('cmpPhone').value,
-        email: document.getElementById('cmpEmail').value,
-        category: document.getElementById('cmpCategory').value,
-        subject: document.getElementById('cmpSubject').value,
-        details: document.getElementById('cmpDetails').value
-    };
+window.resetComplaintForm = function() {
+    const form = document.getElementById('complaintForm');
+    form.reset();
+    form.style.display = 'block';
+    document.getElementById('complaintResult').style.display = 'none';
+};
 
-    const created = window.agadirDB.addComplaint(data);
-    window.closeComplaintModal();
-
-    alert(`🎉 تم تسليم طلبكم بنجاح!\n\nرقم التتبع الخاص بكم هو: ${created.id}\nيرجى الاحتفاظ بهذا الرقم لمتابعة الشكاية.`);
-    showQuickToast(`تم تسليم الشكاية برقم تتبع: ${created.id}`);
+/** Suivi d'une réclamation : numéro + code ; rend le résultat dans la boîte donnée (contenu échappé). */
+window.renderComplaintTracking = async function(numero, code, boite) {
+    if (!boite) return;
+    boite.style.display = 'block';
+    if (!numero || !code) {
+        boite.innerHTML = '<div class="complaint-result-card" style="color: #fca5a5;">يرجى إدخال رقم الشكاية ورمز التتبع.</div>';
+        return;
+    }
+    const fd = new FormData();
+    fd.append('numero', numero.trim());
+    fd.append('code', code.trim());
+    const r = await appelRelais('suivre', fd);
+    if (!r.ok) {
+        boite.innerHTML = `<div style="padding: 18px; border-radius: 12px; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; text-align: center;">⚠️ ${echapperHtml(messageErreurRelais(r))}</div>`;
+        return;
+    }
+    const x = r.reclamation;
+    const close = x.statut === 'traitee' || x.statut === 'rejetee';
+    const etapes = (x.etapes || []).map((e) => `<li style="margin-bottom: 4px;"><span dir="ltr" style="color: #94a3b8;">${echapperHtml(e.date)}</span> — <strong>${echapperHtml(RECLAMATION_STATUTS[e.statut] || e.statut)}</strong>${e.commentaire ? ' : ' + echapperHtml(e.commentaire) : ''}</li>`).join('');
+    boite.innerHTML = `
+        <div class="complaint-result-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                <div>
+                    <span class="complaint-result-status ${close ? 'solved' : 'pending'}">${echapperHtml(RECLAMATION_STATUTS[x.statut] || x.statut)}</span>
+                    <strong style="color: #ffffff; font-size: 1.05rem; margin-right: 10px;" dir="ltr">${echapperHtml(x.numero)}</strong>
+                </div>
+                <span style="font-size: 0.85rem; color: #94a3b8;">تاريخ الإيداع: <span dir="ltr">${echapperHtml(x.date)}</span></span>
+            </div>
+            <h4 style="color: #ffffff; font-size: 1.15rem; margin: 0 0 8px 0;">${echapperHtml(x.objet)}</h4>
+            <ol style="color: #cbd5e1; font-size: 0.92rem; margin: 0 0 14px 0; padding-inline-start: 18px;">${etapes}</ol>
+            <div class="complaint-admin-reply">
+                <div style="font-weight: 700; color: #E3B351; margin-bottom: 4px;">✍️ جواب الجماعة${x.date_reponse ? ' (<span dir="ltr">' + echapperHtml(x.date_reponse) + '</span>)' : ''}:</div>
+                <div style="white-space: pre-line;">${x.reponse ? echapperHtml(x.reponse) : 'طلبكم قيد المتابعة والمعالجة من طرف المصلحة المعنية.'}</div>
+            </div>
+        </div>`;
 };
 
 window.openTicketTrackModal = function() {
@@ -1163,26 +1260,9 @@ window.closeTicketTrackModal = function() {
 };
 
 window.handleTrackTicketSearch = function() {
-    const ticketId = document.getElementById('trackTicketInput').value;
-    const resBox = document.getElementById('ticketResultDisplay');
-    if (!ticketId || !resBox || !window.agadirDB) return;
-
-    const complaints = window.agadirDB.getComplaints();
-    const item = complaints.find(c => c.id.toUpperCase() === ticketId.trim().toUpperCase());
-
-    resBox.style.display = 'block';
-    if (item) {
-        resBox.innerHTML = `
-            <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 6px;">رقم التتبع: ${item.id}</div>
-            <div style="font-size: 0.9rem; margin-bottom: 4px;"><strong>الموضوع:</strong> ${item.subject}</div>
-            <div style="font-size: 0.9rem; margin-bottom: 6px;"><strong>الحالة الحالية:</strong> <span class="badge" style="background: var(--primary-light); color: var(--primary-color);">${item.status}</span></div>
-            <div style="font-size: 0.85rem; background: white; padding: 10px; border-radius: 6px; border-right: 3px solid var(--accent-color);">
-                <strong>رد الجماعة الإداري:</strong><br>${item.response || 'طلبكم قيد الدراسة من طرف المصلحة المختصة.'}
-            </div>
-        `;
-    } else {
-        resBox.innerHTML = `<div style="color: #ef4444; text-align: center;">لم يتم العثور على أي طلب برقم التتبع (${ticketId}). تأكد من إدخال الرقم الصحيح.</div>`;
-    }
+    const numero = document.getElementById('trackTicketInput')?.value || '';
+    const code = document.getElementById('trackTicketCode')?.value || '';
+    window.renderComplaintTracking(numero, code, document.getElementById('ticketResultDisplay'));
 };
 
 // 7. Accessibility Controls (A11y Toolbar)

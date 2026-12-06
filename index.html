@@ -1805,7 +1805,7 @@
 
                         <h3 style="color: #ffffff; font-size: 1.45rem; font-weight: 800; margin: 6px 0;">تتبع مآل الشكايات والعرائض (Suivi en Ligne)</h3>
 
-                        <p style="color: #94a3b8; font-size: 0.94rem; margin: 0;">أدخل الرقم المرجعي لشكايتك للاطلاع الفوري على حالتها وقرار الإدارة الجماعية الرسمي.</p>
+                        <p style="color: #94a3b8; font-size: 0.94rem; margin: 0;">أدخل رقم شكايتك ورمز التتبع الذي حصلت عليه عند الإيداع للاطلاع على حالتها وجواب الجماعة.</p>
 
                     </div>
 
@@ -1821,7 +1821,9 @@
 
                 <div class="complaint-tracker-form">
 
-                    <input type="text" id="citizenTrackTicketInput" class="complaint-tracker-input" placeholder="أدخل رقم الشكاية المرجعي (مثال: TKT-2026-001)" dir="ltr">
+                    <input type="text" id="citizenTrackTicketInput" class="complaint-tracker-input" placeholder="رقم الشكاية (مثال: TKT-2026-00001)" dir="ltr" autocomplete="off">
+
+                    <input type="text" id="citizenTrackCodeInput" class="complaint-tracker-input" placeholder="رمز التتبع (8 أحرف)" dir="ltr" autocomplete="off" style="text-transform: uppercase; max-width: 220px;">
 
                     <button type="button" onclick="trackCitizenComplaint()" class="complaint-tracker-btn">
 
@@ -4802,57 +4804,59 @@
 
 
 
-                <form id="complaintForm" onsubmit="submitCitizenComplaint(event)">
+                <form id="complaintForm" onsubmit="submitCitizenComplaint(event)" novalidate>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
 
                         <div>
 
-                            <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">الاسم الكامل *</label>
+                            <label for="cmpName" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">الاسم الكامل *</label>
 
-                            <input type="text" id="cmpName" required style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                            <input type="text" id="cmpName" name="nom" required maxlength="150" autocomplete="name" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
 
                         </div>
 
                         <div>
 
-                            <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">رقم الهاتف *</label>
+                            <label for="cmpPhone" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">رقم الهاتف *</label>
 
-                            <input type="tel" id="cmpPhone" required style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                            <input type="tel" id="cmpPhone" name="telephone" required maxlength="20" autocomplete="tel" dir="ltr" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
 
                         </div>
 
                     </div>
 
-                    
-
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
 
                         <div>
 
-                            <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">البريد الإلكتروني</label>
+                            <label for="cmpEmail" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">البريد الإلكتروني (اختياري، للتوصل بالجواب)</label>
 
-                            <input type="email" id="cmpEmail" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                            <input type="email" id="cmpEmail" name="email" maxlength="150" autocomplete="email" dir="ltr" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
 
                         </div>
 
                         <div>
 
-                            <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">تصنيف الموضوع</label>
+                            <label for="cmpCategory" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">تصنيف الموضوع *</label>
 
-                            <select id="cmpCategory" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: white;">
+                            <select id="cmpCategory" name="categorie" required style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: white;">
 
-                                <option>إنارة عمومية</option>
+                                <option value="eclairage">إنارة عمومية</option>
 
-                                <option>نظافة وبيئة</option>
+                                <option value="proprete">نظافة وبيئة</option>
 
-                                <option>رخص وتعمير</option>
+                                <option value="voirie">طرقات وأشغال</option>
 
-                                <option>طرقات وأشغال</option>
+                                <option value="assainissement">الماء والتطهير</option>
 
-                                <option>حالة مدنية وشواهد</option>
+                                <option value="espaces_verts">المساحات الخضراء</option>
 
-                                <option>استفسار عام</option>
+                                <option value="urbanisme">رخص وتعمير</option>
+
+                                <option value="administratif">حالة مدنية وشواهد ووثائق إدارية</option>
+
+                                <option value="autre">استفسار عام أو موضوع آخر</option>
 
                             </select>
 
@@ -4860,31 +4864,61 @@
 
                     </div>
 
+                    <div style="margin-bottom: 12px;">
 
+                        <label for="cmpSubject" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">عنوان الموضوع *</label>
+
+                        <input type="text" id="cmpSubject" name="objet" required maxlength="200" placeholder="مثال: طلب إصلاح عمود إنارة بحي السلام" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+
+                    </div>
 
                     <div style="margin-bottom: 12px;">
 
-                        <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">عنوان الموضوع *</label>
+                        <label for="cmpDetails" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">تفاصيل الطلب أو الشكاية *</label>
 
-                        <input type="text" id="cmpSubject" required placeholder="مثال: طلب إصلاح عمود إنارة بحي السلام" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
-
-                    </div>
-
-
-
-                    <div style="margin-bottom: 20px;">
-
-                        <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">تفاصيل الطلب أو الشكاية *</label>
-
-                        <textarea id="cmpDetails" rows="4" required placeholder="اكتب التفاصيل والمكان بالضبط..." style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;"></textarea>
+                        <textarea id="cmpDetails" name="message" rows="4" required minlength="10" maxlength="5000" placeholder="ما هو المشكل، منذ متى، وأين بالضبط..." style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;"></textarea>
 
                     </div>
 
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
 
+                        <div>
 
-                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">إرسال الشكاية والحصول على رقم التتبع 🚀</button>
+                            <label for="cmpPlace" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">المكان (الحي، الشارع، علامة)</label>
+
+                            <input type="text" id="cmpPlace" name="localisation" maxlength="255" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+
+                        </div>
+
+                        <div>
+
+                            <label for="cmpFile" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">صورة أو وثيقة (اختياري، 5 ميغا)</label>
+
+                            <input type="file" id="cmpFile" name="fichier" accept=".pdf,.jpg,.jpeg,.png" style="width: 100%; font-size: 0.85rem;">
+
+                        </div>
+
+                    </div>
+
+                    <!-- Champ piège pour les robots : invisible pour les personnes. -->
+
+                    <input type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0;">
+
+                    <label style="display: flex; gap: 8px; align-items: flex-start; font-size: 0.85rem; margin-bottom: 16px;">
+
+                        <input type="checkbox" id="cmpConsent" name="consentement" value="1" required style="margin-top: 4px;">
+
+                        <span>أوافق على أن تستعمل الجماعة هذه المعلومات فقط لمعالجة شكايتي (القانون 09-08 المتعلق بحماية المعطيات الشخصية).</span>
+
+                    </label>
+
+                    <div id="cmpError" role="alert" style="display: none; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 10px; font-size: 0.88rem; margin-bottom: 12px;"></div>
+
+                    <button type="submit" id="cmpSubmit" class="btn btn-primary" style="width: 100%; padding: 12px;">إرسال الشكاية والحصول على رقم التتبع 🚀</button>
 
                 </form>
+
+                <div id="complaintResult" style="display: none; text-align: center;" aria-live="polite"></div>
 
             </div>
 
@@ -4896,9 +4930,9 @@
 
     <!-- JavaScript MVC Bundle -->
 
-    <script type="module" src="js/app.js?v=120.0"></script>
+    <script type="module" src="js/app.js?v=121.0"></script>
 
-    <script src="app.js?v=120.0"></script>
+    <script src="app.js?v=121.0"></script>
 
 
 

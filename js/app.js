@@ -1,5 +1,5 @@
 import '../db.js?v=75.0';
-import { MainController } from './controllers/MainController.js?v=75.0';
+import { MainController } from './controllers/MainController.js?v=76.0';
 import { AdminController } from './controllers/AdminController.js?v=75.0';
 import { AdminView } from './views/AdminView.js?v=75.0';
 

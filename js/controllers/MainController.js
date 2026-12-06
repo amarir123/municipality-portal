@@ -1090,46 +1090,10 @@ export class MainController {
     // CITIZEN COMPLAINT TRACKING
     // ==========================================
     trackCitizenComplaint() {
-        const input = document.getElementById('citizenTrackTicketInput');
-        const resultBox = document.getElementById('citizenTrackResultBox');
-        if (!input || !resultBox) return;
-
-        const ticketId = input.value.trim();
-        if (!ticketId) {
-            alert('يرجى إدخال رقم الشكاية (مثال: TKT-2026-001)');
-            return;
-        }
-
-        const item = ComplaintModel.getById(ticketId);
-        if (!item) {
-            resultBox.style.display = 'block';
-            resultBox.innerHTML = `
-                <div style="padding: 18px; border-radius: 12px; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; text-align: center;">
-                    ⚠️ لم يتم العثور على أي شكاية مطابقة للرقم المرجعي <strong>"${ticketId}"</strong>. يرجى التحقق من الرقم والمحاولة مرة أخرى.
-                </div>
-            `;
-            return;
-        }
-
-        const isSolved = item.status === 'تم الحل' || item.status === 'تمت المعالجة';
-        resultBox.style.display = 'block';
-        resultBox.innerHTML = `
-            <div class="complaint-result-card">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-                    <div>
-                        <span class="complaint-result-status ${isSolved ? 'solved' : 'pending'}">${item.status}</span>
-                        <strong style="color: #ffffff; font-size: 1.05rem; margin-right: 10px;">الرقم المرجعي: ${item.id}</strong>
-                    </div>
-                    <span style="font-size: 0.85rem; color: #94a3b8;">تاريخ الإيداع: ${item.createdDate}</span>
-                </div>
-                <h4 style="color: #ffffff; font-size: 1.15rem; margin: 0 0 8px 0;">${item.subject}</h4>
-                <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin: 0 0 14px 0;"><strong>تفاصيل الطلب:</strong> ${item.details}</p>
-                <div class="complaint-admin-reply">
-                    <div style="font-weight: 700; color: #E3B351; margin-bottom: 4px;">✍️ الرد الإداري الرسمي من مصالح الجماعة:</div>
-                    <div>${item.response || 'طلبكم قيد المتابعة والمعالجة من طرف المصلحة المعنية.'}</div>
-                </div>
-            </div>
-        `;
+        // Numéro + code de suivi, vérifiés par le relais (relais/api.php) ; voir renderComplaintTracking dans app.js.
+        const numero = document.getElementById('citizenTrackTicketInput')?.value || '';
+        const code = document.getElementById('citizenTrackCodeInput')?.value || '';
+        window.renderComplaintTracking(numero, code, document.getElementById('citizenTrackResultBox'));
     }
 
     // ==========================================

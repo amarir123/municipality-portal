@@ -1,0 +1,10 @@
+# Seul api.php répond ; config.php, la base et les pièces jointes ne se téléchargent pas.
+<FilesMatch "^(?!api\.php$).*">
+    Require all denied
+</FilesMatch>
+# Transmet l'en-tête Authorization à PHP (certains hébergeurs le retirent).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
