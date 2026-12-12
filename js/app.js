@@ -1,6 +1,6 @@
-import '../db.js?v=75.0';
-import { MainController } from './controllers/MainController.js?v=77.0';
-import { AdminController } from './controllers/AdminController.js?v=75.0';
+import '../db.js?v=77.0';
+import { MainController } from './controllers/MainController.js?v=80.0';
+import { AdminController } from './controllers/AdminController.js?v=78.0';
 import { AdminView } from './views/AdminView.js?v=75.0';
 
 // Expose global window bindings for inline HTML handlers

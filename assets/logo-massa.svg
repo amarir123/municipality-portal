@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="جماعة ماسة - Commune de Massa">
+  <!-- Emblème provisoire de la Commune de Massa (en attendant le logo officiel) -->
+  <defs>
+    <clipPath id="inner"><circle cx="256" cy="256" r="150"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B6B5C"/>
+      <stop offset="1" stop-color="#07574B"/>
+    </linearGradient>
+    <path id="arcTop" d="M 66 256 A 190 190 0 0 1 446 256"/>
+    <path id="arcBottom" d="M 74 256 A 182 182 0 0 0 438 256"/>
+  </defs>
+
+  <!-- anneaux -->
+  <circle cx="256" cy="256" r="250" fill="#E6B83F"/>
+  <circle cx="256" cy="256" r="242" fill="#063D35"/>
+  <circle cx="256" cy="256" r="158" fill="#E6B83F"/>
+
+  <!-- paysage : soleil, dunes, oued, palmier -->
+  <g clip-path="url(#inner)">
+    <rect x="96" y="96" width="320" height="320" fill="url(#sky)"/>
+    <circle cx="300" cy="228" r="44" fill="#E6B83F"/>
+    <path d="M96 300 Q170 238 250 286 T416 270 V416 H96 Z" fill="#E9C98A"/>
+    <path d="M96 326 Q190 280 290 318 T416 306 V416 H96 Z" fill="#D9AE62"/>
+    <path d="M96 356 C170 330 220 372 290 352 S380 330 416 344 V380 C380 368 340 380 290 390 S170 368 96 392 Z" fill="#2F8FBF"/>
+    <path d="M96 366 C170 342 220 382 290 362 S380 342 416 354" fill="none" stroke="#BFE6F5" stroke-width="3" opacity="0.8"/>
+    <!-- palmier -->
+    <path d="M178 352 C182 310 186 270 196 232" fill="none" stroke="#3B2A14" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#0E3B2E">
+      <path d="M196 232 C176 214 150 214 132 226 C156 222 176 228 196 236 Z"/>
+      <path d="M196 232 C188 206 170 194 150 192 C170 204 184 218 194 238 Z"/>
+      <path d="M196 232 C206 206 226 196 248 198 C228 206 212 218 200 238 Z"/>
+      <path d="M196 232 C220 220 246 224 262 240 C240 232 218 232 198 238 Z"/>
+      <path d="M196 232 C196 208 204 192 214 182 C206 200 202 216 200 236 Z"/>
+    </g>
+  </g>
+
+  <!-- textes -->
+  <text font-family="'Noto Kufi Arabic', sans-serif" font-weight="800" font-size="44" fill="#FFFFFF" text-anchor="middle">
+    <textPath href="#arcTop" startOffset="50%">جماعة ماسة</textPath>
+  </text>
+  <text font-family="'Archivo Narrow', 'Aptos Narrow', sans-serif" font-weight="700" font-size="30" letter-spacing="4" fill="#E6B83F" text-anchor="middle" dominant-baseline="hanging">
+    <textPath href="#arcBottom" startOffset="50%">COMMUNE DE MASSA</textPath>
+  </text>
+  <g fill="#E6B83F">
+    <circle cx="62" cy="256" r="6"/>
+    <circle cx="450" cy="256" r="6"/>
+  </g>
+</svg>

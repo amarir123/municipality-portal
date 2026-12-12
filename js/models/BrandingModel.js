@@ -10,7 +10,7 @@ const defaultBranding = {
     terracottaColor: "#C10144", // Logo Burgundy Accent
     darkColor: "#063D35", // Deep Forest Green
     textColor: "#172B3D", // Text Navy High Contrast
-    heroBgUrl: "assets/biougra_landscape_clean.png",
+    heroBgUrl: "assets/massa_oued_dunes.jpg",
     cardCouncilUrl: "assets/card_council.png",
     cardProceduresUrl: "assets/card_procedures.png",
     cardTerritoryUrl: "assets/card_territory.png",
@@ -56,7 +56,7 @@ const defaultBranding = {
     heroSlide3Badge: "البنية التحتية 🌉",
     heroSlide3Date: "18 يوليوز 2026",
     heroSlide3Img: "assets/ref_project_road.jpg",
-    heroBgImg: "assets/biougra_landscape_clean.png",
+    heroBgImg: "assets/massa_oued_riviere.jpg",
 
     // Social Media Links
     facebookUrl: "https://facebook.com/communedemassa",
@@ -96,6 +96,15 @@ export class BrandingModel {
         } catch (e) {}
     }
 
+    // Liens officiels des réseaux sociaux de la commune (à remplir avec les vraies pages).
+    // Un lien vide masque le bouton sur le site.
+    static SOCIAL = {
+        facebook: '',
+        instagram: '',
+        twitter: '',
+        linkedin: ''
+    };
+
     static init() {
         this.cleanLegacyData();
         const stored = localStorage.getItem(this.STORAGE_KEY);
@@ -104,7 +113,7 @@ export class BrandingModel {
         } else {
             try {
                 const parsed = JSON.parse(stored);
-                if (parsed.paletteVersion !== 'massa_forest_gold_v3') {
+                if (parsed.paletteVersion !== 'massa_forest_gold_v4') {
                     parsed.primaryColor = defaultBranding.primaryColor;
                     parsed.secondaryColor = defaultBranding.secondaryColor;
                     parsed.creamColor = defaultBranding.creamColor;
@@ -115,7 +124,11 @@ export class BrandingModel {
                     parsed.cityName = defaultBranding.cityName;
                     parsed.phone = defaultBranding.phone;
                     parsed.address = defaultBranding.address;
-                    parsed.paletteVersion = 'massa_forest_gold_v3';
+                    // v4 : photos et logo de Massa (les anciens visiteurs gardaient ceux de Biougra)
+                    parsed.heroBgUrl = defaultBranding.heroBgUrl;
+                    parsed.heroBgImg = defaultBranding.heroBgImg;
+                    parsed.logoUrl = defaultBranding.logoUrl;
+                    parsed.paletteVersion = 'massa_forest_gold_v4';
                     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(parsed));
                 }
             } catch (e) {

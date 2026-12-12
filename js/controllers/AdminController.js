@@ -2,7 +2,7 @@
 import { ProjectModel } from '../models/ProjectModel.js?v=70.0';
 import { PublicationModel } from '../models/PublicationModel.js?v=70.0';
 import { EventModel } from '../models/EventModel.js?v=70.0';
-import { BrandingModel } from '../models/BrandingModel.js?v=70.0';
+import { BrandingModel } from '../models/BrandingModel.js?v=72.0';
 import { VideoModel } from '../models/VideoModel.js?v=70.0';
 import { ComplaintModel } from '../models/ComplaintModel.js?v=70.0';
 import { ServiceModel } from '../models/ServiceModel.js?v=70.0';
@@ -10,7 +10,7 @@ import { MandateModel } from '../models/MandateModel.js?v=70.0';
 import { SynthesisReportModel } from '../models/SynthesisReportModel.js?v=70.0';
 import { SubventionModel } from '../models/SubventionModel.js?v=70.0';
 import { PollModel } from '../models/PollModel.js?v=70.0';
-import { ProcedureModel } from '../models/ProcedureModel.js?v=75.0';
+import { ProcedureModel } from '../models/ProcedureModel.js?v=76.0';
 import { AdminView } from '../views/AdminView.js';
 
 export class AdminController {
