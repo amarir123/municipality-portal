@@ -9503,3 +9503,333 @@ input, select, textarea {
         font-size: 0.68rem !important;
     }
 }
+
+/* =====================================================================
+   FENÊTRES (MODALS) — le téléphone d'abord
+   Fond blanc plein, texte lisible, panneau qui monte du bas sur mobile,
+   bouton de fermeture toujours visible, onglets qui défilent.
+   ===================================================================== */
+.modal-overlay {
+    background: rgba(4, 38, 33, 0.62) !important;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.modal-overlay .modal-content {
+    background: #FFFFFF !important;
+    color: var(--text-main);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Bouton fermer : collé en haut pendant le défilement, assez grand pour le doigt */
+.modal-overlay .modal-close-btn {
+    position: sticky;
+    top: 10px;
+    left: auto;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin: 10px auto -52px 10px; /* RTL : collé à gauche, sans pousser le contenu */
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    color: var(--text-main);
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.modal-overlay .modal-close-btn:hover,
+.modal-overlay .modal-close-btn:focus-visible {
+    color: #FFFFFF;
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+}
+
+/* Onglets dans une fenêtre : une ligne qui défile, jamais écrasée */
+.modal-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.modal-tabs > .btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 42px;
+    padding: 9px 16px !important;
+    white-space: nowrap !important;
+    border-radius: 999px !important;
+    font-size: 0.9rem;
+}
+
+/* Téléphone : panneau plein largeur qui monte du bas */
+@media (max-width: 767.98px) {
+    .modal-overlay {
+        align-items: flex-end !important;
+        padding: 0 !important;
+    }
+
+    .modal-overlay .modal-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 92vh !important;
+        max-height: 92dvh !important;
+        margin: 0 !important;
+        border-radius: 22px 22px 0 0 !important;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .modal-overlay .modal-body {
+        padding: 22px 16px 28px !important;
+    }
+
+    .modal-overlay .modal-body h2 {
+        font-size: 1.3rem !important;
+        line-height: 1.5;
+    }
+
+    .modal-overlay .modal-body h3 {
+        font-size: 1.08rem !important;
+        line-height: 1.5;
+    }
+
+    /* Grilles et tableaux à l'intérieur : une colonne, défilement horizontal pour les tableaux */
+    .modal-overlay .modal-body [style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    .modal-overlay .modal-body {
+        padding-top: 58px !important; /* le contenu commence sous le bouton fermer */
+    }
+
+    /* Tableaux en cartes : une ligne = une carte, chaque valeur avec le titre de sa colonne */
+    .modal-overlay table.table-cards,
+    .modal-overlay table.table-cards tbody,
+    .modal-overlay table.table-cards tr,
+    .modal-overlay table.table-cards td {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .modal-overlay table.table-cards thead {
+        display: none;
+    }
+
+    .modal-overlay table.table-cards tr {
+        margin-bottom: 12px;
+        padding: 10px 14px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        background: #FFFFFF;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .modal-overlay table.table-cards td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0 !important;
+        border: none !important;
+        border-bottom: 1px dashed var(--border-subtle) !important;
+        text-align: left;
+        white-space: normal !important;
+        background: transparent !important;
+    }
+
+    .modal-overlay table.table-cards td:last-child {
+        border-bottom: none !important;
+    }
+
+    .modal-overlay table.table-cards td::before {
+        content: attr(data-label);
+        flex: 0 0 38%;
+        text-align: right;
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: #64748B;
+    }
+
+    .modal-overlay table.table-cards td:first-child {
+        font-weight: 800;
+        color: var(--primary-deep);
+    }
+}
+
+/* Ordinateur : fenêtre centrée, marges autour */
+@media (min-width: 768px) {
+    .modal-overlay {
+        padding: 24px;
+    }
+
+    .modal-overlay .modal-content {
+        width: 92%;
+    }
+}
+
+/* Composition du conseil (bureau, commissions, membres) — cartes lisibles */
+.mandate-grid-cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) !important;
+    gap: 14px !important;
+}
+
+.mandate-member-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #FFFFFF !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-right: 4px solid var(--primary-color) !important;
+    border-radius: 14px !important;
+    padding: 16px !important;
+}
+
+.mandate-member-role {
+    color: #8A6412 !important; /* or foncé : l'or clair sur blanc ne se lit pas */
+    font-weight: 800 !important;
+}
+
+.mandate-member-name {
+    color: var(--primary-deep) !important;
+    line-height: 1.5;
+}
+
+.mandate-member-meta {
+    font-size: 0.88rem;
+    color: #475569;
+}
+
+.mandate-member-phone {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.mandate-cv-btn {
+    margin-top: auto;
+    min-height: 40px;
+    font-size: 0.85rem !important;
+    border-color: #CBD5E1 !important;
+}
+
+.mandate-member-card > .mandate-cv-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.mandate-committees {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mandate-committee-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-right: 5px solid var(--accent-color);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.mandate-committee-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.mandate-committee-head h4 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--primary-deep);
+}
+
+.mandate-committee-head .badge {
+    flex: 0 0 auto;
+}
+
+.mandate-committee-desc {
+    margin: 8px 0 12px;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #475569;
+}
+
+.mandate-committee-leads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #F8FAFC;
+    font-size: 0.9rem;
+    color: #1E293B;
+}
+
+.mandate-committee-leads strong {
+    color: var(--primary-color);
+}
+
+.mandate-committee-members {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-subtle);
+}
+
+.mandate-committee-label {
+    margin-bottom: 8px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #64748B;
+}
+
+.mandate-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mandate-chip-list .mandate-cv-btn {
+    margin-top: 0;
+    background: #F8FAFC;
+}
+
+@media (min-width: 768px) {
+    .mandate-committee-card {
+        padding: 20px;
+    }
+}
+
+/* Tableaux des fenêtres sur ordinateur : le nom ne se coupe plus mot par mot */
+@media (min-width: 768px) {
+    .modal-overlay table.table-cards td:first-child,
+    .modal-overlay table.table-cards th:first-child {
+        min-width: 220px;
+    }
+
+    .modal-overlay table.table-cards td,
+    .modal-overlay table.table-cards th {
+        vertical-align: middle;
+    }
+}

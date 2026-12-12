@@ -29,6 +29,21 @@
     --text-footer: #CBD5E1;
     --text-on-dark: #F8FAFC;
     --border-subtle: #E4E8E2;
+
+    /* Jetons de base (supprimés par erreur en 49ce17e : fonds des fenêtres devenus transparents) */
+    --cream-soft: #FBF9F3;
+    --bg-light: #F8F5EC;
+    --bg-white: #FFFFFF;
+    --border-color: #E4E8E2;
+    --font-arabic: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    --font-kufi: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-slow: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    --border-radius: 14px;
+    --border-radius-lg: 22px;
+    --box-shadow: 0 4px 20px rgba(6, 61, 53, 0.08);
+    --box-shadow-hover: 0 20px 45px rgba(6, 61, 53, 0.16);
+    --container-width: 1700px;
 }
 
 /* RESET & CORE STYLES */

@@ -494,100 +494,87 @@ export class MainController {
         if (overlay) overlay.style.display = 'none';
     }
 
-    switchMandateTab(tab) {
-        const mandate = MandateModel.get();
-        if (!mandate) return;
-
-        const content = document.getElementById('mandateTabContent');
-        if (!content) return;
-
-        const btnB = document.getElementById('tabBtnBureau');
-        const btnC = document.getElementById('tabBtnCommittees');
-        const btnCo = document.getElementById('tabBtnCouncil');
-        if (btnB) btnB.className = (tab === 'bureau') ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-        if (btnC) btnC.className = (tab === 'committees') ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-        if (btnCo) btnCo.className = (tab === 'council') ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-
-        if (tab === 'bureau') {
-            content.innerHTML = `
-                <div class="mandate-grid-cards">
-                    ${mandate.bureau.map(m => `
-                        <div class="mandate-member-card">
-                            <div class="mandate-member-role">${m.role}</div>
-                            <div class="mandate-member-name">${m.name}</div>
-                            <div style="font-size: 0.85rem; color: #64748b;">الانتماء: ${m.party || 'الأغلبية'}</div>
-                            ${m.phone ? `<div style="font-size: 0.85rem; color: var(--primary-color); margin-top: 6px;">📞 ${m.phone}</div>` : ''}
-                            <button type="button" onclick="openMemberCv('${m.name}', '${m.role}', '${m.cv || 'عضو المكتب المسير لجماعة ماسة'}', 'المكتب المسير')" class="btn btn-outline btn-sm" style="margin-top: 10px; width: 100%; font-size: 0.8rem; border-color: #cbd5e1;">
-                                <span>📄 السيرة الذاتية [CV]</span>
-                            </button>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        } else if (tab === 'committees') {
-            content.innerHTML = `
-                <div style="display: flex; flex-direction: column; gap: 16px;">
-                    ${mandate.committees.map(c => `
-                        <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; background: #ffffff; border-right: 5px solid var(--accent-color); box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
-                            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
-                                <div>
-                                    <h4 style="color: var(--primary-color); font-size: 1.2rem; font-weight: 800; margin: 0 0 6px 0;">${c.name}</h4>
-                                    <p style="font-size: 0.92rem; color: #475569; margin: 0 0 12px 0;">${c.description}</p>
-                                </div>
-                                <span class="badge badge-info" style="font-size: 0.85rem; padding: 4px 10px;">${c.membersCount} أعضاء</span>
-                            </div>
-                            <div style="display: flex; gap: 18px; font-size: 0.9rem; font-weight: 700; color: #1e293b; margin-bottom: 14px; background: #f8fafc; padding: 10px 14px; border-radius: 8px;">
-                                <span>رئيس اللجنة: <strong style="color: var(--primary-color);">${c.president}</strong></span>
-                                <span>نائب الرئيس: <strong style="color: var(--primary-color);">${c.vice}</strong></span>
-                            </div>
-                            <div style="margin-top: 12px; border-top: 1px dashed #e2e8f0; padding-top: 12px;">
-                                <div style="font-size: 0.86rem; font-weight: 800; color: #64748b; margin-bottom: 10px;">أعضاء اللجنة [معاينة السيرة الذاتية CV]:</div>
-                                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                                    ${(c.membersList || []).map(m => `
-                                        <button type="button" onclick="openMemberCv('${m.name}', '${m.role}', '${m.cv}', '${c.name}')" class="btn btn-outline btn-sm" style="background: #f8fafc; border-color: #cbd5e1; font-size: 0.82rem; padding: 6px 12px; border-radius: 6px; cursor: pointer;">
-                                            <span>👤 ${m.name}</span>
-                                            <span style="background: #1e3a8a; color: #ffffff; padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; margin-right: 6px;">CV 📄</span>
-                                        </button>
-                                    `).join('')}
-                                </div>
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        } else if (tab === 'council') {
-            content.innerHTML = `
-                <div style="overflow-x: auto;">
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>الاسم الكامل</th>
-                                <th>الصفة في المجلس</th>
-                                <th>الدائرة الانتخابية</th>
-                                <th>اللجنة التابع لها</th>
-                                <th>السيرة الذاتية</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${mandate.councilMembers.map(m => `
-                                <tr>
-                                    <td><strong>${m.name}</strong></td>
-                                    <td><span class="badge badge-info">${m.role}</span></td>
-                                    <td>${m.district || '-'}</td>
-                                    <td>${m.committee || '-'}</td>
-                                    <td>
-                                        <button type="button" onclick="openMemberCv('${m.name}', '${m.role}', '${m.cv || 'مستشار جماعي بالمجلس الجماعي لماسة'}', '${m.committee || 'المجلس الجماعي'}')" class="btn btn-outline btn-sm" style="font-size: 0.78rem; padding: 4px 10px; cursor: pointer;">
-                                            <span>معاينة CV 📄</span>
-                                        </button>
-                                    </td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
-    }
+    switchMandateTab(tab) {
+        const mandate = MandateModel.get();
+        if (!mandate) return;
+
+        const content = document.getElementById('mandateTabContent');
+        if (!content) return;
+
+        const tabs = { bureau: 'tabBtnBureau', committees: 'tabBtnCommittees', council: 'tabBtnCouncil' };
+        Object.entries(tabs).forEach(([key, id]) => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.className = (tab === key) ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+            btn.setAttribute('aria-selected', tab === key ? 'true' : 'false');
+            // Sur téléphone, l'onglet actif reste visible dans la barre qui défile
+            if (tab === key) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        });
+
+        // Texte sûr dans le HTML, et argument sûr dans un onclick (noms avec apostrophe, CV absent…)
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const arg = (s) => esc(JSON.stringify(String(s ?? '')));
+        const cvButton = (m, fallbackCv, context, label = '📄 السيرة الذاتية') => `
+            <button type="button" class="btn btn-outline btn-sm mandate-cv-btn"
+                onclick="openMemberCv(${arg(m.name)}, ${arg(m.role)}, ${arg(m.cv || fallbackCv)}, ${arg(context)})">
+                <span>${label}</span>
+            </button>`;
+
+        if (tab === 'bureau') {
+            content.innerHTML = `
+                <div class="mandate-grid-cards">
+                    ${mandate.bureau.map(m => `
+                        <div class="mandate-member-card">
+                            <div class="mandate-member-role">${esc(m.role)}</div>
+                            <div class="mandate-member-name">${esc(m.name)}</div>
+                            <div class="mandate-member-meta">الانتماء: ${esc(m.party || 'الأغلبية')}</div>
+                            ${m.phone ? `<a class="mandate-member-phone" href="tel:${esc(String(m.phone).replace(/\s+/g, ''))}">📞 <span dir="ltr">${esc(m.phone)}</span></a>` : ''}
+                            ${cvButton(m, 'عضو المكتب المسير للمجلس الجماعي', 'المكتب المسير')}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        } else if (tab === 'committees') {
+            content.innerHTML = `
+                <div class="mandate-committees">
+                    ${mandate.committees.map(c => `
+                        <div class="mandate-committee-card">
+                            <div class="mandate-committee-head">
+                                <h4>${esc(c.name)}</h4>
+                                <span class="badge badge-info">${esc(c.membersCount)} أعضاء</span>
+                            </div>
+                            <p class="mandate-committee-desc">${esc(c.description)}</p>
+                            <div class="mandate-committee-leads">
+                                <span>رئيس اللجنة: <strong>${esc(c.president)}</strong></span>
+                                <span>نائب الرئيس: <strong>${esc(c.vice)}</strong></span>
+                            </div>
+                            ${(c.membersList || []).length ? `
+                            <div class="mandate-committee-members">
+                                <div class="mandate-committee-label">أعضاء اللجنة (اضغط لمعاينة السيرة الذاتية):</div>
+                                <div class="mandate-chip-list">
+                                    ${c.membersList.map(m => cvButton(m, 'عضو ' + c.name, c.name, '👤 ' + esc(m.name))).join('')}
+                                </div>
+                            </div>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        } else if (tab === 'council') {
+            content.innerHTML = `
+                <div class="mandate-grid-cards mandate-council-grid">
+                    ${mandate.councilMembers.map(m => `
+                        <div class="mandate-member-card">
+                            <div class="mandate-member-role">${esc(m.role)}</div>
+                            <div class="mandate-member-name">${esc(m.name)}</div>
+                            <div class="mandate-member-meta">الدائرة: ${esc(m.district || '-')}</div>
+                            <div class="mandate-member-meta">اللجنة: ${esc(m.committee || '-')}</div>
+                            ${cvButton(m, 'مستشار جماعي بالمجلس الجماعي', m.committee || 'المجلس الجماعي')}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+    }
     // ==========================================
     // SUBVENTIONS PUBLIC MODAL (دعم الجمعيات)
     // ==========================================

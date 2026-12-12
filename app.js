@@ -1839,3 +1839,52 @@ document.addEventListener('keydown', (e) => {
     }
     renderParallax();
 })();
+
+// ==========================================
+// TABLEAUX DANS LES FENÊTRES : étiquettes pour l'affichage en cartes sur téléphone
+// Chaque cellule reçoit data-label = titre de sa colonne (lu par le CSS mobile).
+// ==========================================
+(function labelModalTables() {
+    const label = (root) => {
+        root.querySelectorAll('.modal-overlay table').forEach((table) => {
+            const heads = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
+            if (!heads.length) return;
+            table.classList.add('table-cards');
+            table.querySelectorAll('tbody tr').forEach((tr) => {
+                [...tr.children].forEach((td, i) => {
+                    if (heads[i] && !td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i]);
+                });
+            });
+        });
+    };
+    const start = () => {
+        label(document);
+        let pending = false;
+        new MutationObserver(() => {
+            if (pending) return;
+            pending = true;
+            requestAnimationFrame(() => { pending = false; label(document); });
+        }).observe(document.body, { childList: true, subtree: true });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
+
+// Une fenêtre rouverte repart du haut (sinon elle garde la position de défilement précédente)
+(function resetModalScroll() {
+    const start = () => {
+        document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+            let wasOpen = false;
+            new MutationObserver(() => {
+                const open = overlay.style.display === 'flex' || overlay.style.display === 'block' || overlay.classList.contains('active');
+                if (open && !wasOpen) {
+                    const content = overlay.querySelector('.modal-content');
+                    if (content) content.scrollTop = 0;
+                }
+                wasOpen = open;
+            }).observe(overlay, { attributes: true, attributeFilter: ['style', 'class'] });
+        });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
