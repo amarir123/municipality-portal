@@ -19,6 +19,7 @@
     <!-- Google Fonts: Cairo, IBM Plex Sans Arabic & Reem Kufi for Moroccan Institutional Typography -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tifinagh&family=Archivo+Narrow:wght@400;600;700&display=swap" rel="stylesheet">
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -5563,13 +5564,7 @@
 
                 const lang = btn.getAttribute('data-lang');
 
-                if (toolsBtn) {
-
-                    const label = lang === 'ar' ? 'ع' : (lang === 'fr' ? 'FR' : 'ⵜ');
-
-                    toolsBtn.innerHTML = `<span>${label}</span> <span style="opacity:0.4;">|</span> <span>خيارات</span>`;
-
-                }
+                // L'étiquette et la traduction sont gérées par i18n.js.
 
             });
 
@@ -7192,6 +7187,7 @@
     </div>
 
     <!-- Fêtes nationales et religieuses, Ramadan : data/calendrier.json -->
+    <script src="i18n.js" defer></script>
     <script src="fetes.js" defer></script>
 </body>
 

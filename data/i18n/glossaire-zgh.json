@@ -1,0 +1,222 @@
+{
+ "_note": "Glossaire FR / AR / Tifinagh du site de la Commune de Massa. Règle : termes administratifs vérifiés un par un dans le DGLAi (https://tal.ircam.ma/dglai/), noms propres au translittérateur TALAM. Tout ce qui est « à valider » vient d'une IA et reste un brouillon. Voir P:/Devs/Amazighiya/SOURCES.md.",
+ "termes": [
+  {
+   "fr": "Commune",
+   "ar": "جماعة",
+   "zgh": "ⵜⴰⴳⵔⴰⵡⵜ (annexion : ⵜⴳⵔⴰⵡⵜ ; pluriel : ⵜⵉⴳⵔⴰⵡⵉⵏ)",
+   "source": "DGLAi, 19/12/2026",
+   "remarque": "Remplace ⵜⴰⵊⵎⴰⵄⵜ du premier jet"
+  },
+  {
+   "fr": "Commune urbaine, municipalité",
+   "ar": "جماعة حضرية",
+   "zgh": "ⵜⴰⴳⵔⴰⵡⵜ ⵜⴰⵖⵔⵎⴰⵏⵜ",
+   "source": "DGLAi, 19/12/2026",
+   "remarque": ""
+  },
+  {
+   "fr": "Commune de Massa",
+   "ar": "جماعة ماسة",
+   "zgh": "ⵜⴰⴳⵔⴰⵡⵜ ⵏ ⵎⴰⵙⵙⴰ",
+   "source": "DGLAi (commune) + translittération (Massa)",
+   "remarque": "Vérifier Massa au translittérateur TALAM"
+  },
+  {
+   "fr": "communal (adjectif)",
+   "ar": "جماعي",
+   "zgh": "ⵜⴰⴳⵔⴰⵡⵜⵉⵜ, ⴰⵊⵎⴰⵄⵉ, ⵜⵉⵊⵎⴰⵄⵉⵜⵉⵏ, ⴰⵏⵜⵊⵎⴰⵄⵜ, ⵜⵉⵏⵜⵊⵎⴰⵄⵜ, ⵜⵊⵎⴰⵄⵜⵉⵏ",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Formes incohérentes laissées par le premier jet : à chercher dans le DGLAi"
+  },
+  {
+   "fr": "Royaume du Maroc",
+   "ar": "المملكة المغربية",
+   "zgh": "ⵜⴰⴳⵍⴷⵉⵜ ⵏ ⵍⵎⵖⵔⵉⴱ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Ministère de l'Intérieur",
+   "ar": "وزارة الداخلية",
+   "zgh": "ⵜⴰⵎⴰⵡⴰⵙⵜ ⵏ ⵓⴳⵏⵙⵓ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Conseil communal",
+   "ar": "المجلس الجماعي",
+   "zgh": "ⴰⵙⵇⵇⵉⵎ ⵏ ⵜⴳⵔⴰⵡⵜ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Province de Chtouka Aït Baha",
+   "ar": "إقليم اشتوكة آيت باها",
+   "zgh": "ⵜⴰⵙⴳⴰ ⵏ ⵛⵜⵓⴽⴰ ⴰⵢⵜ ⴱⴰⵀⴰ",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Noms : translittérateur TALAM"
+  },
+  {
+   "fr": "Région Souss-Massa",
+   "ar": "جهة سوس ماسة",
+   "zgh": "ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⵙⵓⵙ ⵎⴰⵙⵙⴰ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Président",
+   "ar": "الرئيس",
+   "zgh": "ⴰⵏⵎⵖⴰⵔ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Accueil",
+   "ar": "الرئيسية",
+   "zgh": "ⴰⵙⵏⵓⴱⴳ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Contact",
+   "ar": "اتصل بنا",
+   "zgh": "ⴰⵎⵢⴰⵡⴰⴹ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Actualités",
+   "ar": "الأخبار",
+   "zgh": "ⵉⵏⵖⵎⵉⵙⵏ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Publications",
+   "ar": "المنشورات",
+   "zgh": "ⵜⵉⵥⵕⵉⴳⵉⵏ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Services",
+   "ar": "الخدمات",
+   "zgh": "ⵜⵉⵏⴰⴼⵓⵜⵉⵏ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Projet",
+   "ar": "مشروع",
+   "zgh": "ⴰⵙⵏⴼⴰⵔ / ⴰⵙⵏⴼⵍ (les deux dans le premier jet)",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Unifier après DGLAi"
+  },
+  {
+   "fr": "Plan d'action de la commune",
+   "ar": "برنامج عمل الجماعة",
+   "zgh": "ⴰⵖⴰⵡⴰⵙ ⵏ ⵜⵡⵓⵔⵉ ⵏ ⵜⴳⵔⴰⵡⵜ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "Portail",
+   "ar": "بوابة",
+   "zgh": "ⵜⴰⴱⵓⵔⵜ",
+   "source": "à valider (premier jet IA)",
+   "remarque": ""
+  },
+  {
+   "fr": "budget",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "procès-verbal",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "vice-président",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "trésorier",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "association",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "récépissé",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "mandat",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "sondage",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "suivi",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "propreté",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "électricité",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "pièce juridique",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  },
+  {
+   "fr": "guide",
+   "ar": "",
+   "zgh": "",
+   "source": "à valider (premier jet IA)",
+   "remarque": "Terme signalé incertain par la traduction automatique"
+  }
+ ]
+}

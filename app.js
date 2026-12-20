@@ -9,103 +9,10 @@ const backToTopBtn = document.getElementById('backToTopBtn');
 const modalOverlay = document.getElementById('modalOverlay');
 const modalCloseBtn = document.getElementById('modalCloseBtn');
 const modalBody = document.getElementById('modalBody');
-const langButtons = document.querySelectorAll('.lang-btn');
 
 // TRANSLATION DICTIONARY FOR ARABIC & FRENCH (SIMULATOR)
-const translations = {
-    ar: {
-        dir: 'rtl',
-        menu: {
-            workingHours: 'أوقات العمل',
-            publications: 'منشوراتنا',
-            urbanDev: 'برنامج التنمية الحضرية',
-            actionProg: 'برنامج عمل الجماعة',
-            procedures: 'الإجراءات الإدارية',
-            sustainable: 'ماسة مدينة مستدامة',
-            municipality: 'الجماعة الترابية'
-        },
-        hero: {
-            title: 'بوابة الجماعة الترابية لماسة',
-            btn: 'تعرف على الجماعة'
-        },
-        sections: {
-            news: 'مستجدات الجماعة',
-            procedures: 'الاجراءات الادارية',
-            urban: 'برنامج التنمية الحضرية لماسة',
-            multimedia: 'صوت و صورة',
-            events: 'انشطة ومناسبات'
-        }
-    },
-    fr: {
-        dir: 'ltr',
-        menu: {
-            workingHours: 'Horaires',
-            publications: 'Publications',
-            urbanDev: 'PAC de Massa',
-            actionProg: 'Plan d\'Action',
-            procedures: 'Démarches Administratives',
-            sustainable: 'Massa Oasis Durable',
-            municipality: 'La Commune'
-        },
-        hero: {
-            title: 'Portail de la Commune de Massa',
-            btn: 'Découvrir la Commune'
-        },
-        sections: {
-            news: 'Actualités de la Commune',
-            procedures: 'Démarches Administratives',
-            urban: 'Programme de Développement Urbain',
-            multimedia: 'Multimédia',
-            events: 'Activités & Événements'
-        }
-    },
-    en: {
-        dir: 'ltr',
-        menu: {
-            workingHours: 'Hours of Work',
-            publications: 'Publications',
-            urbanDev: 'Urban Development',
-            actionProg: 'Action Plan',
-            procedures: 'Administrative Procedures',
-            sustainable: 'Sustainable Massa',
-            municipality: 'The Municipality'
-        },
-        hero: {
-            title: 'Portal of the Municipality of Massa',
-            btn: 'Discover the Municipality'
-        },
-        sections: {
-            news: 'Municipality Updates',
-            procedures: 'Administrative Services',
-            urban: 'Urban Development Program',
-            multimedia: 'Multimedia & Press',
-            events: 'Activities & Events'
-        }
-    },
-    tz: {
-        dir: 'rtl',
-        menu: {
-            workingHours: 'ⵜⵉⵎⵍⴰⵍⵉⵏ',
-            publications: 'ⵜⵉⵥⵔⵉⴳⵉⵏ ⵏⵏⵖ',
-            urbanDev: 'ⴰⵀⵉⵍ ⵏ ⵜⴳⵎⵉ ⵜⴰⵖⵔⵎⴰⵏⵜ',
-            actionProg: 'ⴰⵀⵉⵍ ⵏ ⵜⵡⵓⵔⵉ ⵏ ⵜⴳⵔⴰⵡⵜ',
-            procedures: 'ⵜⵉⵡⵓⵔⵉⵡⵉⵏ ⵜⵉⴷⴱⵍⴰⵏⵉⵏ',
-            sustainable: 'ⴰⴽⴰⴷⵉⵔ ⵜⴰⵖⵔⵎⵜ ⵜⴰⵎⵙⴳⴷⵍⵜ',
-            municipality: 'ⵜⴰⴳⵔⴰⵡⵜ ⵜⴰⴽⴰⵍⴰⵏⵜ'
-        },
-        hero: {
-            title: 'ⵜⴰⴱⵡⴰⴱⵜ ⵏ ⵜⴳⵔⴰⵡⵜ ⵜⴰⴽⴰⵍⴰⵏⵜ ⵏ ⵓⴳⴰⴷⵉⵔ',
-            btn: 'ⵙⵙⵏ ⵜⴰⴳⵔⴰⵡⵜ'
-        },
-        sections: {
-            news: 'ⵉⵎⴰⵢⵏⵓⵜⵏ ⵏ ⵜⴳⵔⴰⵡⵜ',
-            procedures: 'ⵜⵉⵡⵓⵔⵉⵡⵉⵏ ⵜⵉⴷⴱⵍⴰⵏⵉⵏ',
-            urban: 'ⴰⵀⵉⵍ ⵏ ⵜⴳⵎⵉ ⵜⴰⵖⵔⵎⴰⵏⵜ ⵏ ⵓⴳⴰⴷⵉⵔ',
-            multimedia: 'ⵉⵎⵙⵍⵉ ⴷ ⵜⵡⵍⴰⴼⵜ',
-            events: 'ⵜⵉⵎⵙⴰⵔⵉⵏ ⴷ ⵜⵉⵎⵍⵉⵍⵉⵜⵉⵏ'
-        }
-    }
-};
+// Les textes traduits sont dans data/i18n/*.json (voir i18n.js).
+
 
 // --- SEARCH TOGGLE ---
 if (searchToggleBtn) {
@@ -175,49 +82,7 @@ if (backToTopBtn) {
     });
 }
 
-// --- LANGUAGE SWITCHER SIMULATION ---
-langButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-        const lang = btn.getAttribute('data-lang');
-        
-        langButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        
-        const html = document.documentElement;
-        html.setAttribute('lang', lang === 'tz' ? 'kab' : lang);
-        html.setAttribute('dir', translations[lang].dir);
-        
-        // Translate Header/Nav
-        const links = document.querySelectorAll('.nav-menu a');
-        if (links.length >= 7) {
-            links[6].textContent = translations[lang].menu.municipality;
-            links[5].textContent = translations[lang].menu.sustainable;
-            links[4].textContent = translations[lang].menu.procedures;
-            links[3].textContent = translations[lang].menu.actionProg;
-            links[2].textContent = translations[lang].menu.urbanDev;
-            links[1].textContent = translations[lang].menu.publications;
-            links[0].textContent = translations[lang].menu.workingHours;
-        }
-        
-        // Translate Hero Content
-        const heroTitle = document.querySelector('.hero-title');
-        const heroBtn = document.querySelector('.hero-section .btn');
-        if (heroTitle && heroBtn) {
-            heroTitle.textContent = translations[lang].hero.title;
-            heroBtn.textContent = translations[lang].hero.btn;
-        }
-        
-        // Translate Section Headers
-        const sectionTitles = document.querySelectorAll('.section-title');
-        if (sectionTitles.length >= 5) {
-            sectionTitles[0].textContent = translations[lang].sections.news;
-            sectionTitles[1].textContent = translations[lang].sections.procedures;
-            sectionTitles[2].textContent = translations[lang].sections.urban;
-            sectionTitles[3].textContent = translations[lang].sections.multimedia;
-            sectionTitles[4].textContent = translations[lang].sections.events;
-        }
-    });
-});
+// Langues : voir i18n.js (arabe, français, amazighe en Tifinagh). L'ancienne simulation est retirée.
 
 // --- DYNAMIC RENDERING ON DOM LOAD ---
 window.addEventListener('DOMContentLoaded', () => {
