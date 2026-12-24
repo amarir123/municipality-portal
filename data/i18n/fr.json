@@ -2,6 +2,8 @@
  "_note": "Traduction française des textes du site public (clé = phrase arabe du site).",
  "_statut": "a_relire",
  "textes": {
+  "هذه الوثيقة غير متوفرة بعد على البوابة. يمكنكم طلبها من مصالح الجماعة.": "Ce document n'est pas encore disponible sur le portail. Vous pouvez le demander aux services de la commune.",
+  "الجماعة الترابية لماسة | البوابة الرقمية الرسمية": "Commune de Massa | Portail numérique officiel",
   "بوابة جماعة ماسة | البوابة الرقمية الرسمية": "Portail de la Commune de Massa | Portail numérique officiel",
   "المملكة المغربية - جماعة ماسة": "Royaume du Maroc - Commune de Massa",
   "جماعة ماسة": "Commune de Massa",
@@ -1618,6 +1620,9 @@
   "6 الجمعيات": "6 associations",
   "📍 المركب الثقافي": "📍 Complexe culturel",
   "📍 مقر الجماعة الترابية": "📍 Siège de la commune",
-  "📍 شوارع وأحياء المدينة": "📍 Rues et quartiers de la ville"
+  "📍 شوارع وأحياء المدينة": "📍 Rues et quartiers de la ville",
+  "إقليم اشتوكة آيت باها": "Province de Chtouka Aït Baha",
+  "من الإثنين إلى الجمعة، من 08:30 إلى 16:30": "Du lundi au vendredi, de 08h30 à 16h30",
+  "© 2026 جماعة ماسة. جميع الحقوق محفوظة.": "© 2026 Commune de Massa. Tous droits réservés."
  }
 }

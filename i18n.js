@@ -16,9 +16,9 @@
     'use strict';
 
     var LANGUES = {
-        ar: { lang: 'ar', dir: 'rtl', court: 'AR', nom: 'العربية' },
-        fr: { lang: 'fr', dir: 'ltr', court: 'FR', nom: 'Français' },
-        zgh: { lang: 'zgh-Tfng', dir: 'ltr', court: 'ⵜⵎⵣ', nom: 'ⵜⴰⵎⴰⵣⵉⵖⵜ' }
+        ar: { lang: 'ar', dir: 'rtl', court: 'AR', initiale: 'ع', nom: 'العربية' },
+        fr: { lang: 'fr', dir: 'ltr', court: 'FR', initiale: 'FR', nom: 'Français' },
+        zgh: { lang: 'zgh-Tfng', dir: 'ltr', court: 'ⵜⵎⵣ', initiale: 'ⵜ', nom: 'ⵜⴰⵎⴰⵣⵉⵖⵜ' }
     };
     var CLE = 'massa-langue';
     var ATTRIBUTS = ['placeholder', 'title', 'aria-label', 'alt'];
@@ -199,6 +199,11 @@
             b.classList.toggle('active', l === courante);
             b.setAttribute('aria-pressed', l === courante ? 'true' : 'false');
         });
+        var flottant = document.querySelector('.i18n-bouton');
+        if (flottant) {
+            flottant.textContent = LANGUES[courante].initiale;
+            flottant.setAttribute('aria-label', 'اللغة · Langue · ⵜⵓⵜⵍⴰⵢⵜ : ' + LANGUES[courante].nom);
+        }
         // Étiquette du bouton « Outils » de l'accueil (ع | FR | ⵜ).
         var outils = document.querySelector('#toolsBtn span');
         if (outils) outils.textContent = LANGUES[courante].court;
@@ -210,37 +215,75 @@
         var url = new URL(location.href);
         if (langue === 'ar') url.searchParams.delete('lang'); else url.searchParams.set('lang', langue);
         history.replaceState(null, '', url.pathname + url.search + url.hash);
-        charger(langue).then(function () { appliquer(langue); });
+        charger(langue).then(function () {
+            var r = repere();
+            appliquer(langue);
+            if (r && r.el.isConnected) window.scrollBy({ top: r.el.getBoundingClientRect().top - r.haut, behavior: 'instant' });
+        });
     }
 
-    // Pages sans sélecteur de langue : petit sélecteur flottant, en bas, côté début de ligne.
+    // Sélecteur flottant, sur toutes les pages : un bouton rond (langue active) qui ouvre un panneau.
+    // Il reste sous les menus et les fenêtres (z-index 990) et à l'opposé du bouton « haut de page ».
     function ajouterSelecteur() {
-        if (document.getElementById('toolsBtn')) return; // l'accueil a son menu « Outils »
         var boite = document.createElement('div');
         boite.className = 'i18n-selecteur';
-        boite.setAttribute('role', 'group');
-        boite.setAttribute('aria-label', 'Langue · اللغة · ⵜⵓⵜⵍⴰⵢⵜ');
         boite.setAttribute('data-i18n-ignorer', '');
+        var bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.className = 'i18n-bouton';
+        bouton.setAttribute('aria-expanded', 'false');
+        bouton.setAttribute('aria-controls', 'i18nPanneau');
+        var voile = document.createElement('div');
+        voile.className = 'i18n-voile';
+        voile.hidden = true;
+        var panneau = document.createElement('div');
+        panneau.className = 'i18n-panneau';
+        panneau.id = 'i18nPanneau';
+        panneau.hidden = true;
+        panneau.setAttribute('role', 'group');
+        panneau.setAttribute('aria-label', 'اللغة · Langue · ⵜⵓⵜⵍⴰⵢⵜ');
         Object.keys(LANGUES).forEach(function (l) {
             var b = document.createElement('button');
             b.type = 'button';
             b.setAttribute('data-lang', l);
             b.setAttribute('lang', LANGUES[l].lang);
-            b.title = LANGUES[l].nom;
-            b.textContent = LANGUES[l].court;
-            boite.appendChild(b);
+            b.textContent = LANGUES[l].nom;
+            panneau.appendChild(b);
         });
+        function ouvrir(oui) {
+            panneau.hidden = voile.hidden = !oui;
+            bouton.setAttribute('aria-expanded', oui ? 'true' : 'false');
+            if (oui) (panneau.querySelector('.active') || panneau.firstChild).focus();
+        }
+        bouton.addEventListener('click', function () { ouvrir(panneau.hidden); });
+        voile.addEventListener('click', function () { ouvrir(false); });
+        panneau.addEventListener('click', function (e) {
+            if (e.target.closest('[data-lang]')) { ouvrir(false); bouton.focus({ preventScroll: true }); }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !panneau.hidden) { ouvrir(false); bouton.focus({ preventScroll: true }); }
+        });
+        boite.appendChild(voile);
+        boite.appendChild(panneau);
+        boite.appendChild(bouton);
         document.body.appendChild(boite);
-        document.body.style.paddingBottom = '72px';
-        // Masqué quand la page montre déjà ses propres boutons de langue (barre du haut sur ordinateur).
-        var ajuster = function () {
-            var visible = Array.prototype.some.call(document.querySelectorAll('[data-lang]'), function (b) {
-                return !boite.contains(b) && b.offsetParent !== null && LANGUES[b.getAttribute('data-lang') === 'tz' ? 'zgh' : b.getAttribute('data-lang')];
-            });
-            boite.style.display = visible ? 'none' : 'flex';
-        };
-        ajuster();
-        window.addEventListener('resize', ajuster);
+    }
+
+    // Repère de lecture : le premier élément de contenu visible sous l'en-tête. Les textes n'ont pas la même
+    // longueur d'une langue à l'autre ; on le remet à la même hauteur après le changement.
+    function repere() {
+        if (window.scrollY < 40) return null;
+        var points = [0.25, 0.4, 0.55, 0.7];
+        for (var i = 0; i < points.length; i++) {
+            var pile = document.elementsFromPoint(innerWidth / 2, innerHeight * points[i]);
+            for (var j = 0; j < pile.length; j++) {
+                var el = pile[j];
+                if (el === document.body || el === document.documentElement) break;
+                if (el.closest('.i18n-selecteur, .nav, .pg-entete, .tools-popup')) continue;
+                return { el: el, haut: el.getBoundingClientRect().top };
+            }
+        }
+        return null;
     }
 
     // Police Tifinagh (Noto Sans Tifinagh) et sélecteur flottant. Le latin garde Archivo Narrow, l'arabe ses polices.
@@ -253,12 +296,27 @@
             // Les bandeaux des sous-pages ont une hauteur fixe prévue pour l'arabe : le français et le Tifinagh sont plus longs.
             'html.langue-fr .subpage-hero, html.langue-zgh .subpage-hero { height: auto !important; min-height: 250px; padding: 48px 0 !important; }' +
             'html.langue-zgh h1, html.langue-zgh h2, html.langue-zgh h3 { word-break: normal; overflow-wrap: anywhere; }' +
-            '.i18n-selecteur { position: fixed; bottom: 16px; inset-inline-start: 16px; z-index: 9999; display: flex; gap: 4px;' +
-            ' padding: 4px; border-radius: 999px; background: #0f3d3e; box-shadow: 0 4px 14px rgba(0,0,0,.25); }' +
-            '.i18n-selecteur button { min-width: 44px; min-height: 44px; border: 0; border-radius: 999px; background: transparent;' +
-            ' color: #fff; font: 700 15px "Archivo Narrow", "Noto Sans Tifinagh", sans-serif; cursor: pointer; }' +
-            '.i18n-selecteur button.active { background: #fff; color: #0f3d3e; }' +
-            '.i18n-selecteur button:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }';
+            '.i18n-selecteur { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom)); right: 16px; z-index: 990; }' +
+            'html[dir="ltr"] .i18n-selecteur { right: auto; left: 16px; }' +
+            '.i18n-selecteur button { font: 700 16px "Aptos Narrow", "Archivo Narrow", "Noto Kufi Arabic", "Noto Sans Tifinagh", sans-serif !important; cursor: pointer; }' +
+            '.i18n-bouton { width: 48px; height: 48px; padding: 0; border: 2px solid #e0b23c; border-radius: 50%; background: #0b4f45; color: #fff;' +
+            ' display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.3); }' +
+            '.i18n-panneau { position: absolute; bottom: 58px; right: 0; width: 220px; padding: 8px; background: #fff; border-radius: 16px;' +
+            ' box-shadow: 0 10px 30px rgba(0,0,0,.28); display: grid; gap: 4px; }' +
+            '.i18n-panneau[hidden], .i18n-voile[hidden] { display: none !important; }' +
+            '.i18n-panneau button { min-height: 48px; border: 0; border-radius: 10px; background: #f1f5f4; color: #0f2f2a; }' +
+            '.i18n-panneau button.active { background: #0b4f45; color: #fff; }' +
+            '.i18n-voile { position: fixed; inset: 0; background: transparent; }' +
+            '.i18n-selecteur button:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }' +
+            // Place en bas du pied de page : le bouton ne cache rien à la fin de la page.
+            '.pg-pied, .master-footer { padding-bottom: 84px !important; }' +
+            'html[dir="ltr"] .i18n-panneau { right: auto; left: 0; }' +
+            '@media (max-width: 640px) {' +
+            ' .i18n-selecteur:has(.i18n-panneau:not([hidden])) { z-index: 1004; }' +
+            ' .i18n-voile { background: rgba(0,0,0,.5); }' +
+            ' .i18n-panneau, html[dir="ltr"] .i18n-panneau { position: fixed; left: 0; right: 0; bottom: 0; width: auto; border-radius: 20px 20px 0 0;' +
+            '  padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); gap: 8px; z-index: 1; } }' +
+            '@media print { .i18n-selecteur { display: none !important; } }';
         document.head.appendChild(st);
     }
 
@@ -282,6 +340,8 @@
             enCours = false;
         });
         observateur.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRIBUTS });
+        var titre = document.querySelector('title'); // l'accueil réécrit son titre après le chargement
+        if (titre) observateur.observe(titre, { childList: true });
         var l = langueDemandee();
         charger(l).then(function () { appliquer(l); });
     }

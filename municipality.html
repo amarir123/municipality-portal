@@ -15,7 +15,8 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css?v=139.0">
-    <link rel="stylesheet" href="moroccan-suite.css?v=139.0">
+    <link rel="stylesheet" href="moroccan-suite.css?v=142.0">
+    <link rel="stylesheet" href="pages.css?v=3">
     <style>
         /* MUNICIPALITY PAGE HERO MATCHING EXACT OFFICIAL DESIGN */
         .municipality-hero {
@@ -262,6 +263,44 @@
 
 </head>
 <body>
+    <!-- En-tête commun des sous-pages (pages.css, pages.js) -->
+    <header class="pg-entete" data-i18n-selecteur>
+        <a class="pg-marque" href="index.html">
+            <img src="assets/logo.png" alt="شعار جماعة ماسة" width="44" height="44">
+            <span><b>جماعة ماسة</b><small>إقليم اشتوكة آيت باها</small></span>
+        </a>
+        <nav class="pg-liens-bureau" aria-label="القائمة">
+            <a href="index.html">الرئيسية</a>
+            <a href="municipality.html">الجماعة الترابية</a>
+            <a href="action-program.html">برنامج عمل الجماعة</a>
+            <a href="sustainable.html">مدينة مستدامة</a>
+            <a href="publications.html">منشوراتنا</a>
+            <a href="index.html#servicesSection">الخدمات الإلكترونية</a>
+            <a href="contact.html">التواصل</a>
+        </nav>
+        <div class="pg-langues" role="group" aria-label="Langue · اللغة · ⵜⵓⵜⵍⴰⵢⵜ" data-i18n-ignorer>
+            <button type="button" data-lang="ar" lang="ar" title="العربية">AR</button>
+            <button type="button" data-lang="fr" lang="fr" title="Français">FR</button>
+            <button type="button" data-lang="zgh" lang="zgh-Tfng" title="ⵜⴰⵎⴰⵣⵉⵖⵜ">ⵜⵎⵣ</button>
+        </div>
+        <button type="button" class="pg-burger" id="pgBurger" aria-label="القائمة" aria-expanded="false" aria-controls="pgMenu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </header>
+    <div class="pg-voile" id="pgVoile" hidden></div>
+    <nav class="pg-menu" id="pgMenu" aria-label="القائمة" hidden>
+        <div class="pg-menu-tete"><b>القائمة</b><button type="button" class="pg-fermer" aria-label="إغلاق">✕</button></div>
+        <ul>
+            <li><a href="index.html"><span aria-hidden="true">🏠</span>الرئيسية</a></li>
+            <li><a href="municipality.html"><span aria-hidden="true">🏛️</span>الجماعة الترابية</a></li>
+            <li><a href="action-program.html"><span aria-hidden="true">📋</span>برنامج عمل الجماعة</a></li>
+            <li><a href="sustainable.html"><span aria-hidden="true">🌿</span>مدينة مستدامة</a></li>
+            <li><a href="publications.html"><span aria-hidden="true">📚</span>منشوراتنا</a></li>
+            <li><a href="index.html#servicesSection"><span aria-hidden="true">💻</span>الخدمات الإلكترونية</a></li>
+            <li><a href="contact.html"><span aria-hidden="true">✉️</span>التواصل</a></li>
+        </ul>
+    </nav>
+
 
     <!-- TOP BAR (Utility Header) -->
     <div class="top-bar" id="topBar">
@@ -423,44 +462,50 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="main-footer">
-        <div class="container footer-container">
-            <div class="footer-col">
-                <h3 class="footer-col-title">روابط سريعة</h3>
-                <ul class="footer-links">
-                    <li><a href="municipality.html">الجماعة الترابية</a></li>
-                    <li><a href="action-program.html">برنامج عمل الجماعة</a></li>
-                    <li><a href="sustainable.html">مدينة مستدامة</a></li>
-                    <li><a href="publications.html">منشوراتنا والتقارير</a></li>
-                    <li><a href="contact.html">أوقات العمل والتواصل</a></li>
+    <!-- Pied de page commun des sous-pages (pages.css) -->
+    <footer class="pg-pied">
+        <div class="pg-pied-in">
+            <div>
+                <div class="pg-pied-marque">
+                    <img src="assets/logo.png" alt="شعار جماعة ماسة" width="64" height="64" loading="lazy">
+                    <div><b>جماعة ماسة</b><span>معاً من أجل تنمية ترابية مستدامة</span></div>
+                </div>
+                <p class="pg-pied-texte">بوابة رقمية تفاعلية مخصصة لتقريب الإدارة من المواطنين وتسهيل الولوج إلى المعلومة والمساطر الإدارية للجماعة الترابية.</p>
+            </div>
+            <div class="pg-pied-grille">
+                <div>
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="municipality.html">الجماعة الترابية</a></li>
+                        <li><a href="action-program.html">برنامج عمل الجماعة</a></li>
+                        <li><a href="sustainable.html">مدينة مستدامة</a></li>
+                        <li><a href="publications.html">منشوراتنا</a></li>
+                        <li><a href="index.html#news">مستجدات</a></li>
+                        <li><a href="contact.html">التواصل</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>الإجراءات الإدارية</h3>
+                    <ul>
+                        <li><a href="index.html#procedures-grid">الحالة المدنية</a></li>
+                        <li><a href="index.html#procedures-grid">الشؤون الثقافية</a></li>
+                        <li><a href="index.html#procedures-grid">حفظ الصحة</a></li>
+                        <li><a href="index.html#procedures-grid">الممتلكات الجماعية</a></li>
+                        <li><a href="index.html#procedures-grid">جميع الإجراءات الإدارية</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pg-pied-contact">
+                <h3>معلومات التواصل</h3>
+                <ul>
+                    <li><span aria-hidden="true">📍</span><span>شارع محمد الخامس، ماسة، إقليم اشتوكة آيت باها</span></li>
+                    <li><span aria-hidden="true">📞</span><a href="tel:+212528818000" dir="ltr">+212 528 81 80 00</a></li>
+                    <li><span aria-hidden="true">✉️</span><a href="mailto:contact@communedemassa.ma">contact@communedemassa.ma</a></li>
+                    <li><span aria-hidden="true">🕒</span><span>من الإثنين إلى الجمعة، من 08:30 إلى 16:30</span></li>
                 </ul>
             </div>
-            
-            <div class="footer-col">
-                <h3 class="footer-col-title">اتصل بالجماعة</h3>
-                <ul class="footer-contact-info">
-                    <li>📍 المقر الرئيسي للجماعة الترابية</li>
-                    <li>📞 الهاتف: +212 528 84 00 00</li>
-                    <li>✉️ البريد: contact@commune.ma</li>
-                    <li>🕒 الأوقات: من الإثنين إلى الجمعة: 08:30 - 16:30</li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h3 class="footer-col-title">موقع الجماعة</h3>
-                <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.6;">بوابة رقمية تفاعلية مخصصة لتقريب الإدارة من المواطنين وتسهيل الولوج إلى المعلومة والمساطر الإدارية للجماعة الترابية.</p>
-            </div>
-
-            <div class="footer-col footer-logo-col">
-                <img src="assets/logo_transparent.png" alt="شعار الجماعة" class="footer-logo">
-            </div>
         </div>
-        
-        <div class="footer-bottom">
-            <div class="container footer-bottom-content">
-                <div>&copy; 2026 جميع الحقوق محفوظة لـ <span class="muni-name-display">الجماعة الترابية</span></div>
-            </div>
-        </div>
+        <div class="pg-pied-bas">© 2026 جماعة ماسة. جميع الحقوق محفوظة.</div>
     </footer>
 
     <!-- INTERACTIVE DETAIL MODAL -->
@@ -512,13 +557,13 @@
                     </div>
                     <p>إن تدبير الشأن المحلي في المرحلة الراهنة يفرض علينا نهج مقاربة القرب والإنصات المتبادل، وتكريس مبادئ الحكامة الترابية التشاركية، تماشياً مع التوجيهات الملكية السامية لصاحب الجلالة الملك محمد السادس نصره الله وأيده، والداعية إلى تقريب الإدارة من المرتفقين والارتقاء بجودة الخدمات الأساسية.</p>
                     <p>نعمل بمعية أعضاء المجلس الجماعي وأطر وموظفي الجماعة، وبشراكة وثيقة مع السلطات الولائية والمجتمع المدني، على تنزيل برنامج عمل الجماعة الترابية لماسة ومشاريعها التنموية المهيكلة الذي يضم مشاريع مهيكلة لتأهيل البنية التحتية، توسيع المساحات الخضراء، وتوفير بيئة استثمارية واعدة تخلق فرص الشغل لأبناء وبنات المدينة.</p>
-                    <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                    <div class="pg-signature">
                         <div>
-                            <strong style="font-size: 1.15rem; color: var(--primary-color);">السيد عبد الله بن الأشكر</strong><br>
-                            <span style="color: var(--accent-color); font-weight: 700; font-size: 0.95rem;">رئيس المجلس الجماعي لماسة</span><br>
-                            <span style="color: var(--text-muted); font-size: 0.85rem;">الولاية الانتدابية 2021 - 2027</span>
+                            <strong>السيد عبد الله بن الأشكر</strong>
+                            <span class="role">رئيس المجلس الجماعي لماسة</span>
+                            <span class="mandat">الولاية الانتدابية 2021 - 2027</span>
                         </div>
-                        <div style="color: var(--accent-color); font-weight: 700; font-size: 1.1rem;">الجماعة الترابية 🇲🇦</div>
+                        <div class="cachet">الجماعة الترابية 🇲🇦</div>
                     </div>
                 `
             },
@@ -686,7 +731,8 @@
         }
     </script>
     <!-- Fêtes nationales et religieuses, Ramadan : data/calendrier.json -->
-    <script src="i18n.js" defer></script>
+    <script src="pages.js?v=1" defer></script>
+    <script src="i18n.js?v=2" defer></script>
     <script src="fetes.js" defer></script>
 </body>
 </html>

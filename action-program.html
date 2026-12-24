@@ -15,7 +15,8 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css?v=139.0">
-    <link rel="stylesheet" href="moroccan-suite.css?v=139.0">
+    <link rel="stylesheet" href="moroccan-suite.css?v=142.0">
+    <link rel="stylesheet" href="pages.css?v=3">
     <style>
         .subpage-hero {
             position: relative;
@@ -419,6 +420,44 @@
 
 </head>
 <body>
+    <!-- En-tête commun des sous-pages (pages.css, pages.js) -->
+    <header class="pg-entete" data-i18n-selecteur>
+        <a class="pg-marque" href="index.html">
+            <img src="assets/logo.png" alt="شعار جماعة ماسة" width="44" height="44">
+            <span><b>جماعة ماسة</b><small>إقليم اشتوكة آيت باها</small></span>
+        </a>
+        <nav class="pg-liens-bureau" aria-label="القائمة">
+            <a href="index.html">الرئيسية</a>
+            <a href="municipality.html">الجماعة الترابية</a>
+            <a href="action-program.html">برنامج عمل الجماعة</a>
+            <a href="sustainable.html">مدينة مستدامة</a>
+            <a href="publications.html">منشوراتنا</a>
+            <a href="index.html#servicesSection">الخدمات الإلكترونية</a>
+            <a href="contact.html">التواصل</a>
+        </nav>
+        <div class="pg-langues" role="group" aria-label="Langue · اللغة · ⵜⵓⵜⵍⴰⵢⵜ" data-i18n-ignorer>
+            <button type="button" data-lang="ar" lang="ar" title="العربية">AR</button>
+            <button type="button" data-lang="fr" lang="fr" title="Français">FR</button>
+            <button type="button" data-lang="zgh" lang="zgh-Tfng" title="ⵜⴰⵎⴰⵣⵉⵖⵜ">ⵜⵎⵣ</button>
+        </div>
+        <button type="button" class="pg-burger" id="pgBurger" aria-label="القائمة" aria-expanded="false" aria-controls="pgMenu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </header>
+    <div class="pg-voile" id="pgVoile" hidden></div>
+    <nav class="pg-menu" id="pgMenu" aria-label="القائمة" hidden>
+        <div class="pg-menu-tete"><b>القائمة</b><button type="button" class="pg-fermer" aria-label="إغلاق">✕</button></div>
+        <ul>
+            <li><a href="index.html"><span aria-hidden="true">🏠</span>الرئيسية</a></li>
+            <li><a href="municipality.html"><span aria-hidden="true">🏛️</span>الجماعة الترابية</a></li>
+            <li><a href="action-program.html"><span aria-hidden="true">📋</span>برنامج عمل الجماعة</a></li>
+            <li><a href="sustainable.html"><span aria-hidden="true">🌿</span>مدينة مستدامة</a></li>
+            <li><a href="publications.html"><span aria-hidden="true">📚</span>منشوراتنا</a></li>
+            <li><a href="index.html#servicesSection"><span aria-hidden="true">💻</span>الخدمات الإلكترونية</a></li>
+            <li><a href="contact.html"><span aria-hidden="true">✉️</span>التواصل</a></li>
+        </ul>
+    </nav>
+
 
     <!-- TOP BAR -->
     <div class="top-bar" id="topBar">
@@ -841,64 +880,50 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="main-footer">
-        <div class="container footer-container">
-            <div class="footer-col">
-                <h3 class="footer-col-title">روابط سريعة</h3>
-                <ul class="footer-links">
-                    <li><a href="publications.html">منشوراتنا</a></li>
-                    <li><a href="index.html#news">مستجدات</a></li>
-                    <li><a href="index.html#multimedia">صوت و صورة</a></li>
-                    <li><a href="index.html#events">انشطة ومناسبات</a></li>
-                    <li><a href="index.html#news">دورات المجلس</a></li>
-                    <li><a href="contact.html">التواصل</a></li>
-                    <li><a href="admin.html" target="_blank" style="color: var(--accent-color); font-weight: 700;">بوابة المدير</a></li>
-                </ul>
+    <!-- Pied de page commun des sous-pages (pages.css) -->
+    <footer class="pg-pied">
+        <div class="pg-pied-in">
+            <div>
+                <div class="pg-pied-marque">
+                    <img src="assets/logo.png" alt="شعار جماعة ماسة" width="64" height="64" loading="lazy">
+                    <div><b>جماعة ماسة</b><span>معاً من أجل تنمية ترابية مستدامة</span></div>
+                </div>
+                <p class="pg-pied-texte">بوابة رقمية تفاعلية مخصصة لتقريب الإدارة من المواطنين وتسهيل الولوج إلى المعلومة والمساطر الإدارية للجماعة الترابية.</p>
             </div>
-            <div class="footer-col">
-                <h3 class="footer-col-title">الإجراءات الإدارية</h3>
-                <ul class="footer-links">
-                    <li><a href="index.html#procedures-grid">الحالة المدنية</a></li>
-                    <li><a href="index.html#procedures-grid">الشؤون الثقافية</a></li>
-                    <li><a href="index.html#procedures-grid">حفظ الصحة</a></li>
-                    <li><a href="index.html#procedures-grid">الشؤون الاقتصادية والشرطة الادارية</a></li>
-                    <li><a href="index.html#procedures-grid">الممتلكات الجماعية</a></li>
-                    <li><a href="index.html#procedures-grid">جميع الإجراءات الإدارية</a></li>
-                </ul>
+            <div class="pg-pied-grille">
+                <div>
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="municipality.html">الجماعة الترابية</a></li>
+                        <li><a href="action-program.html">برنامج عمل الجماعة</a></li>
+                        <li><a href="sustainable.html">مدينة مستدامة</a></li>
+                        <li><a href="publications.html">منشوراتنا</a></li>
+                        <li><a href="index.html#news">مستجدات</a></li>
+                        <li><a href="contact.html">التواصل</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>الإجراءات الإدارية</h3>
+                    <ul>
+                        <li><a href="index.html#procedures-grid">الحالة المدنية</a></li>
+                        <li><a href="index.html#procedures-grid">الشؤون الثقافية</a></li>
+                        <li><a href="index.html#procedures-grid">حفظ الصحة</a></li>
+                        <li><a href="index.html#procedures-grid">الممتلكات الجماعية</a></li>
+                        <li><a href="index.html#procedures-grid">جميع الإجراءات الإدارية</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="footer-col">
-                <h3 class="footer-col-title">الجماعة الترابية</h3>
-                <ul class="footer-links">
-                    <li><a href="index.html">الجماعة الترابية لماسة</a></li>
-                    <li><a href="action-program.html">برنامج عمل الجماعة</a></li>
-                    <li><a href="index.html#urban-development">المشاريع التنموية</a></li>
-                    <li><a href="index.html#synthesisSection">التقرير التركيبي والميزانية</a></li>
-                    <li><a href="index.html">هيئة المساواة وتكافؤ الفرص</a></li>
+            <div class="pg-pied-contact">
+                <h3>معلومات التواصل</h3>
+                <ul>
+                    <li><span aria-hidden="true">📍</span><span>شارع محمد الخامس، ماسة، إقليم اشتوكة آيت باها</span></li>
+                    <li><span aria-hidden="true">📞</span><a href="tel:+212528818000" dir="ltr">+212 528 81 80 00</a></li>
+                    <li><span aria-hidden="true">✉️</span><a href="mailto:contact@communedemassa.ma">contact@communedemassa.ma</a></li>
+                    <li><span aria-hidden="true">🕒</span><span>من الإثنين إلى الجمعة، من 08:30 إلى 16:30</span></li>
                 </ul>
-            </div>
-            <div class="footer-logo-col">
-                <img src="assets/logo.png" alt="ماسة COMMUNE DE MASSA" class="footer-logo">
             </div>
         </div>
-        <div class="container footer-bottom">
-            <div class="footer-socials">
-                <a href="#" class="social-icon" aria-label="Facebook">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-                </a>
-                <a href="#" class="social-icon" aria-label="Twitter/X">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
-                </a>
-                <a href="#" class="social-icon" aria-label="YouTube">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.41 19c1.71.46 8.59.46 8.59.46s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96 29 29 0 0 0 .46-5.29 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
-                </a>
-                <a href="#" class="social-icon" aria-label="Instagram">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                </a>
-            </div>
-            <div class="footer-copyright">
-                2026 &copy; <span class="muni-name-display">الجماعة الترابية لماسة</span>
-            </div>
-        </div>
+        <div class="pg-pied-bas">© 2026 جماعة ماسة. جميع الحقوق محفوظة.</div>
     </footer>
 
     <!-- BACK TO TOP BUTTON -->
@@ -938,7 +963,8 @@
         });
     </script>
     <!-- Fêtes nationales et religieuses, Ramadan : data/calendrier.json -->
-    <script src="i18n.js" defer></script>
+    <script src="pages.js?v=1" defer></script>
+    <script src="i18n.js?v=2" defer></script>
     <script src="fetes.js" defer></script>
 </body>
 </html>
