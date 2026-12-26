@@ -1,6 +1,6 @@
 <?php
 /**
- * Relais des réclamations entre le site public de la commune et Idarati (l'ERP installé chez la commune).
+ * Relais des réclamations entre le site public de la commune et Tagrawt (l'ERP installé chez la commune).
  *
  * Le site est chez l'hébergeur, l'ERP est sur le serveur de la commune, qui n'est pas ouvert sur Internet.
  * Le citoyen dépose ici sa réclamation et la suit ici ; l'ERP vient chercher les nouvelles réclamations

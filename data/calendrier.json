@@ -5,7 +5,7 @@
         "annees : fêtes religieuses (dates lunaires) et Ramadan, année par année. Les dates sont approximatives (± 1 à 2 jours) tant que confirme = false : corrigez-les dès l'annonce officielle du ministère des Habous et des Affaires islamiques, puis passez confirme à true.",
         "a_verifier = true : statut de jour férié à confirmer.",
         "horaires : horaires de l'administration affichés aux usagers ; ceux du Ramadan sont fixés chaque année par circulaire (à confirmer).",
-        "Le même fichier existe dans l'ERP Idarati (resources/calendrier/jours-feries.json) : modifiez les deux.",
+        "Le même fichier existe dans l'ERP Tagrawt (resources/calendrier/jours-feries.json) : modifiez les deux.",
         "bandeau.actif = false : ne plus afficher la pastille des fêtes et du Ramadan sur le portail."
     ],
     "fixes": [

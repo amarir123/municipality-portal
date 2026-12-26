@@ -989,7 +989,7 @@ window.closeComplaintModal = function() {
     }
 };
 
-// Les réclamations partent au relais (relais/api.php, chez l'hébergeur) ; Idarati, chez la commune, vient les y chercher.
+// Les réclamations partent au relais (relais/api.php, chez l'hébergeur) ; Tagrawt, chez la commune, vient les y chercher.
 // Avant, elles restaient dans le navigateur du citoyen (localStorage) et n'arrivaient jamais à la commune.
 window.RELAIS_RECLAMATIONS_URL = window.RELAIS_RECLAMATIONS_URL || 'relais/api.php';
 
