@@ -26,6 +26,7 @@ Le script s'arrête s'il reste une trace d'une autre commune, une image manquant
 |---|---|---|
 | Site (dossier, conteneur) | `municipality` | `municipality-biougra` |
 | Port | 8113 | 8115 |
+| Réseau Docker | automatique | 10.232.15.0/24 |
 | Base des réclamations (SQLite) et jeton | dans son dossier `relais-donnees/` | dans le sien |
 | ERP Tagrawt (dossier) | `idarati` | `tagrawt-biougra` |
 | Base MySQL et utilisateur | `idarati` | `tagrawt_biougra` |
@@ -36,5 +37,5 @@ Mise en ligne de l'ERP, dans le dépôt erp : `bash deploy/vps/deployer.sh bioug
 ## Ajouter une commune
 
 1. Copier `communes/biougra` sous le nom de la commune et remplacer contenus, textes, images et couleurs.
-2. Dans `commune.json` : `deploiement` (dossier, port libre, domaine) et `controle` (mots interdits : les autres communes).
+2. Dans `commune.json` : `deploiement` (dossier, port libre, réseau `10.232.<n>.0/24` libre, domaine) et `controle` (mots interdits : les autres communes).
 3. Dans le dépôt erp : `deploy/vps/communes/<commune>.env`.

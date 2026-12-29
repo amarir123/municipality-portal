@@ -25,16 +25,19 @@ FICHE=communes/$COMMUNE/commune.json
 lire() { node -p "const c=require('./$FICHE'); const d=c.deploiement||{}; $1"; }
 NOM=$(lire "d.dossier||''")
 PORT=$(lire "d.port||''")
+# Réseau Docker propre à la commune : le VPS n'en a plus d'automatique à donner (plages par défaut toutes prises).
+RESEAU=$(lire "d.reseau||''")
+case "$RESEAU" in *[!0-9./]*) echo "Réseau refusé : $RESEAU"; exit 1 ;; esac
 BASE=$(lire "c.base?1:0")
 [ $# -gt 0 ] || set -- $(lire "[d.domaine,...(d.autres||[])].filter(Boolean).join(' ')")
 [ -n "$NOM" ] && [ -n "$PORT" ] && [ $# -gt 0 ] || { echo "Remplir « deploiement » (dossier, port, domaine) dans $FICHE."; exit 1; }
 case "$NOM" in *[!a-z0-9-]*) echo "Nom de dossier refusé : $NOM"; exit 1 ;; esac
-# Deux communes ne partagent jamais un dossier, un port ou un nom.
+# Deux communes ne partagent jamais un dossier, un port, un réseau ou un nom.
 node -e "
 const fs=require('fs');const vus={};
 for(const c of fs.readdirSync('communes')){const f='communes/'+c+'/commune.json';if(!fs.existsSync(f))continue;
  const d=JSON.parse(fs.readFileSync(f,'utf8')).deploiement||{};
- for(const v of [d.dossier,d.port,d.domaine,...(d.autres||[])].filter(Boolean)){if(vus[v]){console.error('« '+v+' » est à la fois à '+vus[v]+' et à '+c);process.exit(1)}vus[v]=c}}"
+ for(const v of [d.dossier,d.port,d.reseau,d.domaine,...(d.autres||[])].filter(Boolean)){if(vus[v]){console.error('« '+v+' » est à la fois à '+vus[v]+' et à '+c);process.exit(1)}vus[v]=c}}"
 HOTE=$1
 NOMS=$(echo "$*" | sed 's/ \+/, /g')
 DIR=/opt/stack/projects/$NOM
@@ -70,6 +73,9 @@ $SSH "test -f $DIR/docker-compose.yml || ! ss -ltn | grep -q ':$PORT '" || { ech
 $SSH "mkdir -p $DIR && rm -rf $DIR/site.new && mkdir $DIR/site.new"
 tar -C "$TMP/site" -cf - . | $SSH "tar -C $DIR/site.new -xf -"
 scp -q -i "$KEY" deploy/docker-compose.yml deploy/apache-site.conf deploy/php.ini "$DEST:$DIR/"
+if [ -n "$RESEAU" ]; then
+  printf 'networks:\n  default:\n    ipam:\n      config:\n        - subnet: %s\n' "$RESEAU" | $SSH "cat > $DIR/docker-compose.override.yml"
+fi
 
 # 4. Sur le serveur : jeton du relais (créé une fois, gardé ensuite), bascule, Caddy.
 $SSH "NOMS='$NOMS' DIR='$DIR' PORT='$PORT' NOM='$NOM' sh -s" <<'DISTANT'

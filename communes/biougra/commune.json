@@ -7,6 +7,7 @@
     "domaine": "biougra.kmt-service.com",
     "dossier": "municipality-biougra",
     "port": 8115,
+    "reseau": "10.232.15.0/24",
     "_note": "Port à confirmer libre : deploy.sh le vérifie avant d'envoyer."
   },
   "exclure": [
