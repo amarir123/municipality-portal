@@ -58,7 +58,7 @@ else
   node outils/commune.mjs "$COMMUNE" --controle
   tar -C "_sites/$COMMUNE" -cf - . | tar -C "$TMP/site" -xf -
 fi
-rm -rf "$TMP/site/deploy" "$TMP/site/communes" "$TMP/site/outils" "$TMP/site/relais/donnees" "$TMP/site/relais/LISEZMOI.md" "$TMP/site/relais/config.php"
+rm -rf "$TMP/site/deploy" "$TMP/site/branding" "$TMP/site/communes" "$TMP/site/outils" "$TMP/site/relais/donnees" "$TMP/site/relais/LISEZMOI.md" "$TMP/site/relais/config.php"
 find "$TMP/site" -maxdepth 1 \( -name '*.md' -o -name '*.docx' -o -name '*.mp4' \) -exec rm -f {} +
 cp deploy/robots.txt "$TMP/site/robots.txt"
 echo "$REV" > "$TMP/site/version.txt"
