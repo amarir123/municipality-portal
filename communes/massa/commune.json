@@ -1,0 +1,20 @@
+{
+  "nom": "جماعة ماسة",
+  "nomFr": "Commune de Massa",
+  "base": true,
+  "_note": "Massa est le site de base : ses fichiers sont à la racine du dépôt. Les autres communes en partent, sans jamais le modifier.",
+  "deploiement": {
+    "domaine": "massa.kmt-service.com",
+    "autres": [
+      "municipality.kmt-service.com"
+    ],
+    "dossier": "municipality",
+    "port": 8113
+  },
+  "erp": {
+    "dossier": "idarati",
+    "base": "idarati",
+    "port": 8180,
+    "domaine": "tagrawt.kmt-service.com"
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "دليل المساطر الإدارية",
+    "category": "المساطر الإدارية",
+    "description": "الوثائق والآجال المطلوبة لكل مسطرة على البوابة الوطنية إدارتي.",
+    "link": "https://www.idarati.ma",
+    "isExternal": true,
+    "fileSize": "خدمة وطنية"
+  },
+  {
+    "id": 2,
+    "title": "رخص البناء والرخص الاقتصادية",
+    "category": "التعمير والاقتصاد",
+    "description": "إيداع وتتبع الطلبات على المنصة الوطنية للرخص.",
+    "link": "https://www.rokhas.ma",
+    "isExternal": true,
+    "fileSize": "خدمة وطنية"
+  },
+  {
+    "id": 3,
+    "title": "طلبات العروض",
+    "category": "الصفقات العمومية",
+    "description": "إعلانات صفقات الجماعة على بوابة الصفقات العمومية.",
+    "link": "https://www.marchespublics.gov.ma",
+    "isExternal": true,
+    "fileSize": "خدمة وطنية"
+  },
+  {
+    "id": 4,
+    "title": "الحق في الحصول على المعلومات",
+    "category": "الشفافية",
+    "description": "تقديم طلب معلومات لإدارة عمومية عبر البوابة الوطنية.",
+    "link": "https://www.chafafiya.ma",
+    "isExternal": true,
+    "fileSize": "خدمة وطنية"
+  }
+]

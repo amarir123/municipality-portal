@@ -1,0 +1,92 @@
+[
+  {
+    "id": "programme",
+    "title": "برنامج التأهيل الحضري 2024-2027",
+    "category": "سياسة المدينة 🏙️",
+    "status": "قيد الإنجاز",
+    "progress": null,
+    "budget": "أكثر من 287 مليون درهم",
+    "image": "assets/hassan2-travaux.jpg",
+    "details": "برنامج شامل لتأهيل الشوارع والأحياء والشبكات والمرافق، بشراكة بين وزارة الداخلية ووزارة إعداد التراب والتعمير والإسكان وسياسة المدينة وجهة سوس ماسة والجماعة."
+  },
+  {
+    "id": "hassan2",
+    "title": "تأهيل شارع الحسن الثاني",
+    "category": "الطرق والشبكات 🛣️",
+    "status": "قيد الإنجاز",
+    "progress": null,
+    "budget": "",
+    "image": "assets/hassan2-reseaux.jpg",
+    "details": "تجديد شبكة التطهير السائل وتحويل خطوط الكهرباء والاتصالات تحت الأرض وتجديد الإنارة، قبل تهيئة الشارع الرئيسي للمدينة."
+  },
+  {
+    "id": "siege",
+    "title": "المقر الجديد للجماعة",
+    "category": "المرافق الإدارية 🏛️",
+    "status": "قيد الإنجاز",
+    "progress": null,
+    "budget": "",
+    "image": "assets/siege-maquette.jpg",
+    "details": "بناية جديدة على مساحة 3600 متر مربع، عند ملتقى شارعي مولاي رشيد والحسن الثاني، لتحسين استقبال المواطنين."
+  },
+  {
+    "id": "stade",
+    "title": "تهيئة ملعب 20 غشت",
+    "category": "الرياضة والشباب ⚽",
+    "status": "قيد الإنجاز",
+    "progress": null,
+    "budget": "",
+    "image": "assets/stade-signature.jpg",
+    "details": "تهيئة الملعب وتكسيته بالعشب الاصطناعي لفائدة الأندية والشباب."
+  },
+  {
+    "id": "quartiers",
+    "title": "تهيئة الأحياء",
+    "category": "الأحياء 🏘️",
+    "status": "قيد الإنجاز",
+    "progress": null,
+    "budget": "",
+    "image": "assets/lancement-quartiers.jpg",
+    "details": "أيت لحسن أوعلي وترست انطلقت بهما الأشغال في أبريل 2026، وتليهما أحياء سيدي سعيد ودرب حماد ولاشالي."
+  },
+  {
+    "id": "eclairage",
+    "title": "تجديد الإنارة العمومية",
+    "category": "الطاقة 💡",
+    "status": "قيد الإنجاز",
+    "progress": null,
+    "budget": "",
+    "image": "assets/eclairage-led.jpg",
+    "details": "مصابيح LED على طول شارع الحسن الثاني، ثم في باقي شوارع المدينة."
+  },
+  {
+    "id": "culture",
+    "title": "تأهيل المركب الثقافي الرايس سعيد أشتوك",
+    "category": "الثقافة 🎭",
+    "status": "منجز",
+    "progress": null,
+    "budget": "5,3 مليون درهم",
+    "image": "assets/lancement-programme.jpg",
+    "details": "قاعة عروض من 260 مقعدا ومكتبة وقاعة للإعلاميات بعد التجديد. الافتتاح في يوليوز 2025."
+  },
+  {
+    "id": "institut",
+    "title": "المعهد الوطني للعمل الاجتماعي",
+    "category": "التكوين 🎓",
+    "status": "مبرمج",
+    "progress": null,
+    "budget": "150 مليون درهم",
+    "image": "assets/centre-social.jpg",
+    "details": "مؤسسة لتكوين أطر العمل الاجتماعي. تم تخصيص الأرض وزيارتها من طرف الوزيرة في شتنبر 2025."
+  },
+  {
+    "id": "lycee",
+    "title": "ثانوية وادي الذهب التأهيلية",
+    "category": "التعليم 🏫",
+    "status": "منجز",
+    "progress": null,
+    "budget": "",
+    "image": "assets/lycee.jpg",
+    "details": "ثانوية من الجيل الجديد فتحت أبوابها في شتنبر 2024."
+  }
+]

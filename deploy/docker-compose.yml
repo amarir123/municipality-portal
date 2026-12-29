@@ -1,0 +1,19 @@
+# /opt/stack/projects/<commune> : sudo docker compose up -d   (NOM et PORT sont dans le .env écrit par deploy.sh)
+# Le site de la commune (fichiers statiques) et le relais des réclamations (relais/api.php, PHP + SQLite).
+name: ${NOM:-municipality}
+services:
+  web:
+    image: php:8.3-apache
+    container_name: ${NOM:-municipality}-web
+    restart: unless-stopped
+    # rewrite : en-tête Authorization du relais ; remoteip : vraie adresse du citoyen derrière Caddy ; headers : noindex.
+    command: ["bash", "-c", "a2enmod -q rewrite headers remoteip && exec apache2-foreground"]
+    ports:
+      - "127.0.0.1:${PORT:-8113}:80"
+    volumes:
+      - ./site:/var/www/html:ro
+      # Base SQLite et pièces jointes du relais, hors de la racine du site (propriétaire www-data, uid 33).
+      - ./relais-donnees:/var/relais-donnees
+      - ./apache-site.conf:/etc/apache2/conf-enabled/zz-site.conf:ro
+      - ./php.ini:/usr/local/etc/php/conf.d/zz-relais.ini:ro
+    mem_limit: 256m

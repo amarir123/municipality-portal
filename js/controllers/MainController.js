@@ -18,6 +18,9 @@ import { PublicationView } from '../views/PublicationView.js';
 import { EventView } from '../views/EventView.js';
 import { VideoView } from '../views/VideoView.js';
 
+// Avancement ou budget inconnu (null ou vide) : on ne l'affiche pas.
+const connu = v => v !== null && v !== undefined && v !== '';
+
 export class MainController {
     constructor() {
         this.currentHeroSlide = 0;
@@ -519,7 +522,7 @@ export class MainController {
         // Texte sûr dans le HTML, et argument sûr dans un onclick (noms avec apostrophe, CV absent…)
         const esc = (s) => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         const arg = (s) => esc(JSON.stringify(String(s ?? '')));
-        const cvButton = (m, fallbackCv, context, label = '📄 السيرة الذاتية') => `
+        const cvButton = (m, fallbackCv, context, label = '📄 السيرة الذاتية') => m.cv === '' ? '' : `
             <button type="button" class="btn btn-outline btn-sm mandate-cv-btn"
                 onclick="openMemberCv(${arg(m.name)}, ${arg(m.role)}, ${arg(m.cv || fallbackCv)}, ${arg(context)})">
                 <span>${label}</span>
@@ -532,7 +535,7 @@ export class MainController {
                         <div class="mandate-member-card">
                             <div class="mandate-member-role">${esc(m.role)}</div>
                             <div class="mandate-member-name">${esc(m.name)}</div>
-                            <div class="mandate-member-meta">الانتماء: ${esc(m.party || 'الأغلبية')}</div>
+                            ${m.party === '' ? '' : `<div class="mandate-member-meta">الانتماء: ${esc(m.party || 'الأغلبية')}</div>`}
                             ${m.phone ? `<a class="mandate-member-phone" href="tel:${esc(String(m.phone).replace(/\s+/g, ''))}">📞 <span dir="ltr">${esc(m.phone)}</span></a>` : ''}
                             ${cvButton(m, 'عضو المكتب المسير للمجلس الجماعي', 'المكتب المسير')}
                         </div>
@@ -797,16 +800,16 @@ export class MainController {
                 <div style="text-align: right; padding: 10px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
                         <span class="hero-badge-tag" style="background: rgba(15, 157, 138, 0.15); color: var(--secondary-color); font-weight: 700;">${proj.status}</span>
-                        <span style="color: var(--accent-color); font-weight: 800; font-size: 1rem;">نسبة الإنجاز: ${proj.progress}%</span>
+                        ${connu(proj.progress) ? `<span style="color: var(--accent-color); font-weight: 800; font-size: 1rem;">نسبة الإنجاز: ${proj.progress}%</span>` : ''}
                     </div>
                     <h2 style="font-size: 1.5rem; color: var(--primary-color); margin-bottom: 12px; font-weight: 800;">${proj.title}</h2>
-                    <div class="urban-progress-wrapper" style="margin-bottom: 18px;">
+                    ${connu(proj.progress) ? `<div class="urban-progress-wrapper" style="margin-bottom: 18px;">
                         <div class="urban-progress-bar" style="width: ${proj.progress}%;"></div>
-                    </div>
+                    </div>` : ''}
                     <p style="font-size: 0.95rem; color: var(--text-main); line-height: 1.8; white-space: pre-line;">${proj.details || 'مشروع تنموي معتمد في إطار برنامج التنمية الحضرية لجماعة ماسة.'}</p>
-                    <div style="margin-top: 20px; padding: 12px; background: #f8fafc; border-radius: 10px; font-size: 0.9rem; border-right: 3px solid var(--accent-color);">
+                    ${connu(proj.budget) ? `<div style="margin-top: 20px; padding: 12px; background: #f8fafc; border-radius: 10px; font-size: 0.9rem; border-right: 3px solid var(--accent-color);">
                         <strong>الميزانية المرصودة:</strong> ${proj.budget}
-                    </div>
+                    </div>` : ''}
                 </div>
             `;
             overlay.style.display = 'flex';
@@ -831,7 +834,7 @@ export class MainController {
                     </span>
                     <h2 style="font-size: 1.35rem; color: var(--primary-color); margin-bottom: 14px; font-weight: 800; line-height: 1.4;">${ev.title}</h2>
                     <p style="font-size: 0.95rem; color: var(--text-main); line-height: 1.8;">
-                        تخليداً للأنشطة التواصلية والتنموية، تنظم جماعة ماسة هذه الفعالية بمشاركة مختلف الفاعلين المحليين وممثلي المجتمع المدني لتعزيز التقارب وخدمة الصالح العام.
+                        ${ev.details || `تخليداً للأنشطة التواصلية والتنموية، تنظم جماعة ماسة هذه الفعالية بمشاركة مختلف الفاعلين المحليين وممثلي المجتمع المدني لتعزيز التقارب وخدمة الصالح العام.`}
                     </p>
                     <div style="margin-top: 14px; color: var(--text-muted); font-size: 0.9rem;">
                         📍 المكان: ${ev.location || 'المقر الرئيسي للجماعة الترابية لماسة'}
@@ -924,7 +927,7 @@ export class MainController {
                     <div class="bureau-role">${m.role}</div>
                     <div class="bureau-assignment">${m.assignment || ''}</div>
                     <div class="bureau-name">${m.name}</div>
-                    <div class="bureau-party">${m.party || 'الأغلبية'}</div>
+                    ${m.party === '' ? '' : `<div class="bureau-party">${m.party || 'الأغلبية'}</div>`}
                 </div>
             `).join('');
         }

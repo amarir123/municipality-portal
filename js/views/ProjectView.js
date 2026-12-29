@@ -1,3 +1,6 @@
+// Avancement ou budget inconnu (null ou vide) : on ne l'affiche pas.
+const connu = v => v !== null && v !== undefined && v !== '';
+
 export class ProjectView {
     static renderGrid(projects, containerId = 'projectsShowcaseGrid') {
         const container = document.getElementById(containerId) || 
@@ -33,9 +36,9 @@ export class ProjectView {
                     <div class="featured-proj-footer">
                         <span class="btn-proj-details">التفاصيل ←</span>
                         <div class="featured-proj-meta">
-                            <span>نسبة الإنجاز: <strong>${featured.progress}%</strong></span>
-                            <span class="sep">•</span>
-                            <span>الميزانية: <strong>${featured.budget}</strong></span>
+                            ${connu(featured.progress) ? `<span>نسبة الإنجاز: <strong>${featured.progress}%</strong></span>` : ``}
+                            ${connu(featured.progress) && connu(featured.budget) ? `<span class="sep">•</span>` : ``}
+                            ${connu(featured.budget) ? `<span>الميزانية: <strong>${featured.budget}</strong></span>` : ``}
                         </div>
                     </div>
                 </div>
@@ -57,10 +60,10 @@ export class ProjectView {
                         <div class="sub-proj-body">
                             <h4 class="sub-proj-title">${p.title}</h4>
                             <p class="sub-proj-desc">${pDesc}</p>
-                            <div class="sub-proj-progress">
+                            ${connu(p.progress) ? `<div class="sub-proj-progress">
                                 <span class="prog-label">نسبة الإنجاز: ${p.progress}%</span>
                                 <div class="prog-track"><div class="prog-fill" style="width: ${p.progress}%;"></div></div>
-                            </div>
+                            </div>` : (connu(p.budget) ? `<div class="sub-proj-progress"><span class="prog-label">الميزانية: ${p.budget}</span></div>` : ``)}
                         </div>
                     </article>
                     `;

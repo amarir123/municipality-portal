@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap");
+/* Polices de tous les nouveaux sites : Aptos Narrow (repli Archivo Narrow) et Noto Kufi Arabic. */
+html:not(.langue-zgh) body, html:not(.langue-zgh) body *:not(i):not([class*="fa-"]):not([class*="icon"]) {
+    font-family: "Aptos Narrow", "Archivo Narrow", "Noto Kufi Arabic", sans-serif !important;
+}
+/* Éléments communs aux sites fabriqués par outils/commune.mjs (sous-pages, photos en grand).
+   Les couleurs viennent des variables de la commune. Téléphone d'abord. */
+.nav .royal-crest-img, .pg-marque img { object-fit: contain; }
+.footer-crest-img, .pg-pied-marque img { background: #ffffff; border-radius: 14px; padding: 6px; object-fit: contain; }
+.subpage-hero .cm-intro { margin: 10px auto 0; max-width: 720px; color: #ffffff !important; font-size: 1rem; line-height: 1.8; }
+
+.cm-page { display: block; padding: 28px 16px 56px; max-width: 1140px; margin: 0 auto; }
+.cm-page h2 { font-size: 1.35rem; line-height: 1.5; color: var(--secondary-color); margin: 36px 0 14px; padding-inline-start: 12px; border-inline-start: 4px solid var(--accent-color); }
+.cm-page h2:first-child { margin-top: 4px; }
+.cm-page h3 { font-size: 1.08rem; line-height: 1.6; color: var(--secondary-color); margin: 0 0 6px; }
+.cm-page p { color: var(--text-main) !important; line-height: 1.9; margin: 0 0 10px; }
+.cm-note { background: #fff7e0; border-inline-start: 4px solid var(--accent-color); border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+
+.cm-grille { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.cm-carte { background: #ffffff; border: 1px solid #e7ddd3; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.cm-carte > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #efe6dc; }
+.cm-carte-corps { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.cm-carte-corps p { font-size: .95rem; margin: 0; }
+.cm-date { font-size: .85rem; font-weight: 700; color: var(--primary-color); }
+.cm-etat { align-self: flex-start; font-size: .82rem; font-weight: 700; color: #ffffff; background: var(--primary-color); border-radius: 999px; padding: 4px 12px; margin-bottom: 4px; }
+.cm-etat.fait { background: #2f6b22; }
+.cm-etat.avenir { background: #5b4636; }
+.cm-lien { margin-top: auto; padding-top: 8px; min-height: 40px; display: inline-flex; align-items: center; color: var(--primary-color); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.cm-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cm-chiffres div { background: var(--secondary-color); color: #ffffff; border-radius: 14px; padding: 16px 12px; text-align: center; font-size: .9rem; line-height: 1.6; }
+.cm-chiffres b { display: block; font-size: 1.7rem; line-height: 1.3; color: #ffe2a8; }
+
+.cm-personnes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.cm-personnes li { background: #ffffff; border: 1px solid #e7ddd3; border-radius: 12px; padding: 12px 16px; }
+.cm-personnes b { display: block; font-size: 1.08rem; color: var(--secondary-color); }
+.cm-personnes span { font-size: .9rem; color: #5b4636; }
+
+.cm-docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cm-docs a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; background: #ffffff; border: 1px solid #e7ddd3; border-radius: 12px; color: var(--text-main); text-decoration: none; font-weight: 600; line-height: 1.6; }
+.cm-docs a::before { content: "PDF"; flex: none; font-size: .72rem; font-weight: 800; color: #ffffff; background: var(--primary-color); border-radius: 6px; padding: 4px 7px; }
+.cm-docs a:hover, .cm-docs a:focus-visible { border-color: var(--primary-color); }
+
+.cm-boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.cm-bouton { min-height: 46px; padding: 10px 20px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--primary-color); color: #ffffff; border: 2px solid var(--primary-color); }
+.cm-bouton.clair { background: #ffffff; color: var(--primary-color); }
+.cm-carte-osm { width: 100%; height: 300px; border: 0; border-radius: 14px; display: block; }
+
+@media (min-width: 700px) {
+    .cm-page { padding: 40px 24px 72px; }
+    .cm-grille, .cm-personnes { grid-template-columns: 1fr 1fr; }
+    .cm-chiffres { grid-template-columns: repeat(4, 1fr); }
+    .cm-docs { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1040px) { .cm-grille { grid-template-columns: repeat(3, 1fr); } }
+
+/* Photo en grand */
+.cm-photo { position: fixed; inset: 0; z-index: 100000; background: #140a04; display: flex; flex-direction: column; }
+.cm-photo[hidden] { display: none; }
+.cm-photo figure { flex: 1; min-height: 0; margin: 0; padding: 64px 12px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.cm-photo img { max-width: 100%; max-height: calc(100% - 70px); object-fit: contain; border-radius: 8px; }
+.cm-photo figcaption { color: #ffffff; text-align: center; line-height: 1.7; max-width: 720px; }
+.cm-photo-barre { display: flex; justify-content: center; gap: 12px; padding: 14px; }
+.cm-photo button { min-width: 48px; min-height: 48px; border-radius: 999px; border: 1px solid #ffffff; background: #3a1a06; color: #ffffff; font-size: 1.2rem; cursor: pointer; }
+.cm-photo .cm-photo-fermer { position: absolute; top: 10px; inset-inline-end: 10px; }
+
+/* Accueil : les flèches ne couvrent pas le titre de la carte ; le texte du haut reste lisible sur la photo. */
+@media (max-width: 768px) {
+    .hero-3d-stage .carousel-arrow { top: 34% !important; }
+}
+.hero-main-subtitle { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 0, 0, .7) !important; }
+
+.territory-showcase-overlay { background: linear-gradient(to top, rgba(20, 10, 4, .92) 0%, rgba(20, 10, 4, .72) 55%, rgba(20, 10, 4, 0) 100%) !important; }
+.territory-tag-badge { background: #3a1a06 !important; color: #ffe2a8 !important; margin-bottom: 10px !important; }
+
+/* Suivi des réclamations : la base écrit en blanc sur une carte blanche. */
+.complaint-tracker-box { background: var(--secondary-color) !important; }
+.complaint-tracker-box h3 { font-size: 1.2rem !important; line-height: 1.6; }
+.complaint-tracker-box p { color: #f3e6da !important; }
+.complaint-tracker-box .hero-badge-tag { background: rgba(0, 0, 0, .25) !important; color: #ffe2a8 !important; }
+.complaint-tracker-btn { background: var(--accent-color) !important; color: #2e1505 !important; }
+
+/* Rendez-vous : la base coupe la carte sous la photo, le titre et la date ne se voient pas. */
+.event-card { aspect-ratio: auto; }
+.event-card .event-img-wrapper { position: relative; height: auto; }
+.event-card .event-img-wrapper img { display: block; height: auto; aspect-ratio: 16 / 9; }
+.event-card .event-date-badge { position: absolute; bottom: 10px; inset-inline-start: 10px; width: auto; padding: 5px 14px !important; font-size: .85rem; line-height: 1.5; border: 0 !important; font-family: inherit !important; }
+.event-card .event-body { padding: 14px 16px 16px; }
+.event-card .event-title-text { font-size: 1rem; line-height: 1.7; margin: 0 0 4px; }
+.event-card .event-meta { font-size: .88rem; color: #5b4636; }
+
+/* Projet mis en avant : texte sur un voile assez sombre. */
+.featured-proj-overlay { background: linear-gradient(to top, rgba(30, 14, 4, .95) 0%, rgba(30, 14, 4, .82) 70%, rgba(30, 14, 4, 0) 100%) !important; padding-top: 48px !important; }
+.featured-proj-overlay p { color: #ffffff !important; }
+
+/* Liens du pied de page : assez hauts pour le doigt. */
+.footer-links-list a, .footer-contact-list a { min-height: 40px; display: inline-flex; align-items: center; }
+.modal-body a[target="_blank"], #modalBody a[target="_blank"] { color: var(--primary-color); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* En français et en amazighe, le nom est déjà traduit : pas besoin de l'écrire deux fois. */
+html.langue-fr header small[dir="ltr"], html.langue-zgh header small[dir="ltr"] { display: none !important; }

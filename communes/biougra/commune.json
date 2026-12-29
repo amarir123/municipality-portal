@@ -1,0 +1,481 @@
+{
+  "slug": "biougra",
+  "nom": "جماعة بيوكرى",
+  "nomPortail": "بوابة جماعة بيوكرى",
+  "_note": "Site proposé, bâti sur la base commune (racine du dépôt). Mode d'emploi : communes/LISEZMOI.md.",
+  "deploiement": {
+    "domaine": "biougra.kmt-service.com",
+    "dossier": "municipality-biougra",
+    "port": 8115,
+    "_note": "Port à confirmer libre : deploy.sh le vérifie avant d'envoyer."
+  },
+  "exclure": [
+    "js/controllers/AdminController.js",
+    "js/views/AdminView.js"
+  ],
+  "garderAssets": [
+    "medallion_civil.png",
+    "medallion_residence.png",
+    "medallion_legal.png",
+    "medallion_urban.png",
+    "medallion_complaint.png"
+  ],
+  "accueil": {
+    "retirer": [
+      "#synthesisSection",
+      "#subventionsSection",
+      ".poll-box-card",
+      ".stage-play-btn",
+      "#centerBadgeTime",
+      "#subventionsModalOverlay",
+      "#heroVideoModalOverlay",
+      "#caseStudyOverlay",
+      "#projectConsistanceModal",
+      "#budgetSheetModal",
+      "#assocDetailsModal",
+      ".tools-link",
+      "[aria-label=\"منح ودعم الجمعيات\"]",
+      "[onclick=\"openSubventionsModal(); closeCmdKModal();\"]",
+      "[data-social=\"instagram\"]",
+      ".btn-mandate-details",
+      "#tabBtnBureau",
+      "#tabBtnCommittees",
+      "#tabBtnCouncil",
+      "#heroCustomCursor"
+    ],
+    "vider": [
+      "#projectsShowcaseGrid",
+      ".news-cards-quad",
+      "#eventsGridContainer",
+      "#galleryThumbsRow",
+      "#servicesHubContainer",
+      "#mandateBureauGrid"
+    ],
+    "blocs": {
+      ".territory-showcase-card": "territoire.html",
+      ".stats-curved-map-card": "chiffres-image.html",
+      ".btn-watch-video": "bouton-une.html",
+      "#mainFooter": "pied-accueil.html"
+    },
+    "retirerScripts": [
+      "initCurvedRibbonShowcase"
+    ]
+  },
+  "correctifs": {
+    "app.js": [
+      [
+        "localStorage.getItem('agadir_branding')",
+        "localStorage.getItem('massa_branding_v3')"
+      ]
+    ],
+    "js/app.js": [
+      [
+        "import { AdminController } from './controllers/AdminController.js?v=78.0';\n",
+        ""
+      ],
+      [
+        "import { AdminView } from './views/AdminView.js?v=75.0';\n",
+        ""
+      ],
+      [
+        "window.switchPanel = AdminView.switchPanel;\n",
+        ""
+      ],
+      [
+        "window.adminController = new AdminController();",
+        "return;"
+      ]
+    ],
+    "index.html": [
+      [
+        "بوابة جماعة ماسة | البوابة الرقمية الرسمية",
+        "جماعة بيوكرى | الأخبار والمشاريع والخدمات"
+      ],
+      [
+        "البوابة الرسمية لجماعة ماسة",
+        "بوابة جماعة بيوكرى"
+      ],
+      [
+        "عبد الله بن الأشكر",
+        "الحسين الفارسي"
+      ],
+      [
+        "أرض التاريخ .. وموطن المستقبل",
+        "عاصمة اشتوكة آيت باها"
+      ],
+      [
+        "تشكيلة المجلس كاملة",
+        "أعضاء من المجلس"
+      ],
+      [
+        "مقر الجماعة الترابية لماسة، إقليم اشتوكة آيت باها",
+        "بيوكرى، إقليم اشتوكة آيت باها، جهة سوس ماسة"
+      ],
+      [
+        "الأنشطة التنموية",
+        "المقر الجديد"
+      ],
+      [
+        "إطلاق أسطول حافلات النقل الحضري بالنيابة",
+        "تقدم أشغال بناء المقر الجديد للجماعة"
+      ],
+      [
+        "في إطار تحسين خدمات النقل الحضري، تم إطلاق أسطول جديد من الحافلات الحديثة لتسهيل تنقل المواطنين داخل الجماعة.",
+        "المقر الجديد سيوفر فضاءات أفضل لاستقبال المواطنين وعمل المصالح الجماعية."
+      ],
+      [
+        "جماعة ماسة تسهر أشغال تهيئة الطرقات والأحياء السكنية.",
+        "دراسة وضعية الأشغال ومعالجة آثار التساقطات المطرية الأخيرة على الورش."
+      ],
+      [
+        "تأهيل البنية التحتية بالمنطقة",
+        "اجتماع تنسيقي لتسريع أشغال تأهيل شارع الحسن الثاني"
+      ],
+      [
+        "15 ماي 2025",
+        "14 نونبر 2026"
+      ],
+      [
+        "إعطاء انطلاقة أشغال بناء السوق الأسبوعي بجماعة ماسة.",
+        "تم تحديد يومي 9 و10 دجنبر 2026 موعدا لفتح أظرفة صفقات تهيئة الأحياء الثلاثة."
+      ],
+      [
+        "مشروع السوق الأسبوعي الجديد",
+        "فتح أظرفة صفقات تهيئة أحياء سيدي سعيد ودرب حماد ولاشالي"
+      ],
+      [
+        "10 ماي 2025",
+        "16 نونبر 2026"
+      ],
+      [
+        "destination=29.993,-9.645",
+        "destination=30.214,-9.371"
+      ],
+      [
+        "mlat=29.993&amp;mlon=-9.645#map=13/29.993/-9.645",
+        "mlat=30.214&amp;mlon=-9.371#map=14/30.214/-9.371"
+      ],
+      [
+        "bbox=-9.765%2C29.925%2C-9.525%2C30.065&amp;layer=mapnik&amp;marker=29.993%2C-9.645",
+        "bbox=-9.411%2C30.189%2C-9.331%2C30.239&amp;layer=mapnik&amp;marker=30.214%2C-9.371"
+      ]
+    ],
+    "js/controllers/MainController.js": [
+      [
+        "|| '+212 528 84 00 00'",
+        "|| ''"
+      ],
+      [
+        "|| 'contact@commune.ma'",
+        "|| ''"
+      ],
+      [
+        "|| 'من الإثنين إلى الجمعة: 08:30 - 16:30'",
+        "|| ''"
+      ],
+      [
+        "phone: '0661000000'",
+        "phone: ''"
+      ],
+      [
+        "            const sec = document.getElementById('citizenPollSection');\n            if (sec) sec.style.display = 'none';\n",
+        ""
+      ],
+      [
+        "        document.title = `${muniName} | البوابة الرقمية الرسمية`;\n",
+        ""
+      ]
+    ]
+  },
+  "pages": {
+    "municipality.html": {
+      "titre": "الجماعة الترابية لبيوكرى",
+      "intro": "المجلس والإدارة والمدينة",
+      "description": "المجلس الجماعي لبيوكرى والإدارة والمدينة",
+      "bloc": "conseil.html"
+    },
+    "action-program.html": {
+      "titre": "مشاريع التأهيل الحضري",
+      "intro": "الشوارع والأحياء والشبكات والمرافق: ما أنجز وما هو قيد الإنجاز",
+      "description": "مشاريع جماعة بيوكرى وبرنامج التأهيل الحضري 2024-2027",
+      "bloc": "programme.html"
+    },
+    "actualites.html": {
+      "titre": "أخبار بيوكرى",
+      "intro": "ملخصات مقالات موقع الجماعة",
+      "description": "آخر أخبار جماعة بيوكرى",
+      "bloc": "actualites.html"
+    },
+    "publications.html": {
+      "titre": "وثائق الجماعة",
+      "intro": "الميزانيات ومحاضر الدورات والقرارات",
+      "description": "ميزانيات ومحاضر دورات جماعة بيوكرى",
+      "bloc": "publications.html"
+    },
+    "sustainable.html": {
+      "titre": "البيئة والمدينة",
+      "intro": "الإنارة والتطهير والنظافة",
+      "description": "البيئة والإنارة والتطهير بجماعة بيوكرى",
+      "bloc": "durable.html"
+    },
+    "contact.html": {
+      "titre": "تواصل معنا",
+      "intro": "",
+      "description": "التواصل مع جماعة بيوكرى",
+      "bloc": "contact.html"
+    }
+  },
+  "pied": "pied-pages.html",
+  "donnees": {
+    "NewsModel": {
+      "variable": "defaultNews",
+      "fichier": "actualites.json"
+    },
+    "ProjectModel": {
+      "variable": "defaultProjects",
+      "fichier": "projets.json"
+    },
+    "PublicationModel": {
+      "variable": "defaultPublications",
+      "fichier": "documents.json"
+    },
+    "EventModel": {
+      "variable": "defaultEvents",
+      "fichier": "rendez-vous.json"
+    },
+    "VideoModel": {
+      "variable": "defaultVideos",
+      "fichier": "galerie.json"
+    },
+    "ServiceModel": {
+      "variable": "defaultServices",
+      "fichier": "services.json"
+    },
+    "BrandingModel": {
+      "variable": "defaultBranding",
+      "fichier": "identite.json",
+      "reseaux": {
+        "facebook": "https://www.facebook.com/communebiougra",
+        "instagram": "",
+        "twitter": "",
+        "linkedin": ""
+      }
+    },
+    "MandateModel": {
+      "variable": "getDefaultData()",
+      "fichier": "conseil.json"
+    },
+    "SubventionModel": {
+      "variable": "getDefaultData()",
+      "valeur": {}
+    },
+    "SynthesisReportModel": {
+      "variable": "getDefaultData()",
+      "valeur": {}
+    },
+    "PollModel": {
+      "variable": "defaultData",
+      "valeur": []
+    },
+    "app.js": {
+      "variable": "staticModalData",
+      "valeur": {}
+    },
+    "ComplaintModel": {
+      "variable": "defaultComplaints",
+      "valeur": []
+    }
+  },
+  "remplacements": [
+    [
+      "assets/massa_oued_dunes_mobile.jpg",
+      "assets/accueil-mobile.jpg"
+    ],
+    [
+      "assets/massa_oued_dunes.jpg",
+      "assets/accueil.jpg"
+    ],
+    [
+      "assets/massa_sidi_rbat_falaises.jpg",
+      "assets/accueil.jpg"
+    ],
+    [
+      "assets/massa_oued_riviere.jpg",
+      "assets/siege-maquette.jpg"
+    ],
+    [
+      "assets/biougra_bg.png",
+      "assets/accueil.jpg"
+    ],
+    [
+      "assets/video_bus.png",
+      "assets/siege-chantier.jpg"
+    ],
+    [
+      "assets/video_hall.png",
+      "assets/reunion-hassan2.jpg"
+    ],
+    [
+      "assets/video_park.png",
+      "assets/hassan2-travaux.jpg"
+    ],
+    [
+      "assets/ref_gallery_arch.jpg",
+      "assets/lycee.jpg"
+    ],
+    [
+      "assets/ref_project_road.jpg",
+      "assets/hassan2-travaux.jpg"
+    ],
+    [
+      "assets/event_left.png",
+      "assets/siege-maquette.jpg"
+    ],
+    [
+      "assets/event_right.png",
+      "assets/siege-maquette.jpg"
+    ],
+    [
+      "assets/card_territory.png",
+      "assets/siege-maquette.jpg"
+    ],
+    [
+      "assets/medallion_assoc.png",
+      "assets/medallion_civil.png"
+    ],
+    [
+      "سوس ماسة",
+      "\u0001R"
+    ],
+    [
+      "Souss-Massa",
+      "\u0001S"
+    ],
+    [
+      "ⵙⵓⵙ ⵎⴰⵙⵙⴰ",
+      "\u0001Z"
+    ],
+    [
+      "massa_",
+      "biougra_"
+    ],
+    [
+      "massa-",
+      "biougra-"
+    ],
+    [
+      "MASSA",
+      "BIOUGRA"
+    ],
+    [
+      "Massa",
+      "Biougra"
+    ],
+    [
+      "massa",
+      "biougra"
+    ],
+    [
+      "ⵎⴰⵙⵙⴰ",
+      "ⴱⵉⵢⴳⵯⵔⴰ"
+    ],
+    [
+      "ⵎⴰⵙⴰ",
+      "ⴱⵉⵢⴳⵯⵔⴰ"
+    ],
+    [
+      "ماسة",
+      "بيوكرى"
+    ],
+    [
+      "\u0001R",
+      "سوس ماسة"
+    ],
+    [
+      "\u0001S",
+      "Souss-Massa"
+    ],
+    [
+      "\u0001Z",
+      "ⵙⵓⵙ ⵎⴰⵙⵙⴰ"
+    ]
+  ],
+  "couleurs": {
+    "#07574B": "#9A4A12",
+    "#063D35": "#5C2A0A",
+    "#05463C": "#7C3A0C",
+    "#042923": "#3A1A06",
+    "#0B4F45": "#8A410F",
+    "#E8F3F1": "#FBEFE4",
+    "#0E3860": "#7A3A10",
+    "#0b5597": "#9A4A12",
+    "#0b1530": "#2E1505",
+    "#172B3D": "#33241A",
+    "#264653": "#6B3512",
+    "#C10144": "#3F7D2C",
+    "#9E0138": "#2F6B22",
+    "#FDEBF2": "#EEF6EA",
+    "rgba(6,61,53": "rgba(92, 42, 10",
+    "rgba(7,87,75": "rgba(154, 74, 18",
+    "rgba(10,49,88": "rgba(92, 42, 10",
+    "rgba(7,26,51": "rgba(58, 26, 6",
+    "rgba(10,37,64": "rgba(74, 33, 8",
+    "rgba(7,21,46": "rgba(46, 21, 5",
+    "rgba(11,21,48": "rgba(46, 21, 5",
+    "rgba(27,58,138": "rgba(122, 58, 16",
+    "rgba(13,94,166": "rgba(74, 33, 8",
+    "#0d5ea6": "#9A4A12",
+    "rgba(15,157,138": "rgba(154, 74, 18",
+    "rgba(0,166,166": "rgba(154, 74, 18",
+    "#00a6a6": "#9A4A12",
+    "#02b6b6": "#B45A1C",
+    "rgba(0,130,130": "rgba(124, 58, 12",
+    "rgba(4,38,33": "rgba(46, 21, 5",
+    "rgba(3,37,32": "rgba(46, 21, 5",
+    "rgba(4,30,26": "rgba(46, 21, 5",
+    "rgba(6,30,26": "rgba(46, 21, 5",
+    "#04302a": "#3A1A06",
+    "#042b25": "#3A1A06",
+    "#0f2f2a": "#3A1A06",
+    "#0a6b5d": "#9A4A12",
+    "#0f9d8a": "#9A4A12",
+    "#162447": "#4A2108",
+    "#152d6b": "#5C2A0A",
+    "#1e3a8a": "#7A3A10",
+    "#1b3a8a": "#7A3A10",
+    "#1769a8": "#9A4A12",
+    "#0c5697": "#9A4A12",
+    "rgba(12,86,151": "rgba(154, 74, 18",
+    "rgba(16,35,84": "rgba(74, 33, 8",
+    "#102354": "#4A2108",
+    "#1b3658": "#5C2A0A",
+    "#24456e": "#7A3A10",
+    "rgba(16,45,88": "rgba(74, 33, 8",
+    "rgba(20,50,95": "rgba(74, 33, 8",
+    "#0a1c38": "#2E1505",
+    "#080f24": "#2E1505",
+    "#0054e9": "#9A4A12",
+    "rgba(0,84,233": "rgba(154, 74, 18",
+    "#003db3": "#7C3A0C"
+  },
+  "controle": {
+    "interdits": [
+      "ماسة",
+      "massa",
+      "ⵎⴰⵙⵙⴰ",
+      "ⵎⴰⵙⴰ",
+      "بن الأشكر",
+      "سيدي عبو",
+      "بوتبوز",
+      "سيدي الرباط",
+      "agadir\\.ma",
+      "البوابة الرقمية الرسمية"
+    ],
+    "tolerer": [
+      "سوس ماسة",
+      "Souss-Massa",
+      "souss-massa",
+      "ⵙⵓⵙ ⵎⴰⵙⵙⴰ"
+    ]
+  }
+}
