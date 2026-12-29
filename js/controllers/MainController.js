@@ -4,11 +4,11 @@ import { PublicationModel } from '../models/PublicationModel.js?v=70.0';
 import { EventModel } from '../models/EventModel.js?v=70.0';
 import { BrandingModel } from '../models/BrandingModel.js?v=72.0';
 import { VideoModel } from '../models/VideoModel.js?v=70.0';
-import { ComplaintModel } from '../models/ComplaintModel.js?v=70.0';
+import { ComplaintModel } from '../models/ComplaintModel.js?v=71.0';
 import { ServiceModel } from '../models/ServiceModel.js?v=70.0';
 import { MandateModel } from '../models/MandateModel.js?v=70.0';
 import { SynthesisReportModel } from '../models/SynthesisReportModel.js?v=70.0';
-import { SubventionModel } from '../models/SubventionModel.js?v=70.0';
+import { SubventionModel } from '../models/SubventionModel.js?v=71.0';
 import { PollModel } from '../models/PollModel.js?v=70.0';
 import { ProcedureModel } from '../models/ProcedureModel.js?v=76.0';
 
@@ -1382,14 +1382,13 @@ export class MainController {
 
         const bureauContainer = document.getElementById('assocModalBureauMembers');
         if (bureauContainer) {
-            const members = assoc.bureauMembers || [{ role: 'الرئيس', name: assoc.president, phone: '0661000000' }];
+            // Noms et fonctions seulement, s'ils sont fournis : jamais de CIN ni de téléphone sur une page publique.
+            const members = assoc.bureauMembers || [];
+            bureauContainer.parentElement.style.display = members.length ? '' : 'none';
             bureauContainer.innerHTML = members.map(m => `
-                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
-                    <div>
-                        <strong style="color: var(--primary-color); display: block; font-size: 0.95rem;">${m.name}</strong>
-                        <span style="font-size: 0.82rem; color: #64748b;">${m.role} ${m.cin ? `(ب.ت.و: ${m.cin})` : ''}</span>
-                    </div>
-                    ${m.phone ? `<span style="font-size: 0.82rem; color: #10b981; font-weight: 700;">📞 ${m.phone}</span>` : ''}
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+                    <strong style="color: var(--primary-color); display: block; font-size: 0.95rem;">${m.name}</strong>
+                    <span style="font-size: 0.82rem; color: #64748b;">${m.role}</span>
                 </div>
             `).join('');
         }

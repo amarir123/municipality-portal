@@ -1,34 +1,15 @@
-﻿const defaultComplaints = [
-    {
-        id: "TKT-2026-001",
-        name: "أحمد بناني",
-        phone: "0661234567",
-        email: "ahmed.bennani@email.com",
-        subject: "طلب إنارة عمومية بشارع الحسن الثاني",
-        category: "إنارة عمومية",
-        details: "نحيطكم علماً بعطل في عمودين للإنارة العمومية قرب المسجد الجامع، يرجى التدخل الصيانة.",
-        status: "قيد المعالجة",
-        response: "تم توجيه الطلب إلى المصلحة التقنية المكلفة بالإنارة، وسيكون التدخل برمج غداً صباحاً.",
-        createdDate: "05 أكتوبر 2026"
-    },
-    {
-        id: "TKT-2026-002",
-        name: "فاطمة الزهراء",
-        phone: "0669876543",
-        email: "f.zahra@email.com",
-        subject: "استفسار حول الوثائق المطلوبة لرخصة البناء",
-        category: "رخص وتعمير",
-        details: "أرغب في استخراج رخصة بناء لمنزل فردي بطابقين، ما هي الوثائق والرسوم الإدارية المطلوبة؟",
-        status: "تم الحل",
-        response: "تم إرسال دليل المساطر الإدارية الخاص برخص التعمير عبر بريدكم الإلكتروني، ويمكنكم إيداع الملف برقم رخصتي.",
-        createdDate: "02 أكتوبر 2026"
-    }
-];
+﻿const defaultComplaints = [];
 
 export class ComplaintModel {
     static STORAGE_KEY = 'agadir_complaints';
 
     static init() {
+        // Retire les deux plaintes d'exemple gardées par les navigateurs qui ont déjà ouvert le site.
+        try {
+            const liste = JSON.parse(localStorage.getItem(this.STORAGE_KEY)) || [];
+            const propres = liste.filter(c => c.id !== 'TKT-2026-001' && c.id !== 'TKT-2026-002');
+            if (propres.length !== liste.length) this.saveAll(propres);
+        } catch (e) {}
         if (!localStorage.getItem(this.STORAGE_KEY)) {
             localStorage.setItem(this.STORAGE_KEY, JSON.stringify(defaultComplaints));
         }

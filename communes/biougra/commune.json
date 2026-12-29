@@ -71,7 +71,7 @@
     ],
     "js/app.js": [
       [
-        "import { AdminController } from './controllers/AdminController.js?v=78.0';\n",
+        "import { AdminController } from './controllers/AdminController.js?v=79.0';\n",
         ""
       ],
       [
@@ -173,10 +173,6 @@
       [
         "|| 'من الإثنين إلى الجمعة: 08:30 - 16:30'",
         "|| ''"
-      ],
-      [
-        "phone: '0661000000'",
-        "phone: ''"
       ],
       [
         "            const sec = document.getElementById('citizenPollSection');\n            if (sec) sec.style.display = 'none';\n",

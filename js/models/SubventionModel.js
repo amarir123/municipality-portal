@@ -1,5 +1,5 @@
 // SUBVENTION MODEL: تدبير الدعم العمومي لجمعيات المجتمع المدني بجماعة ماسة
-const SUBVENTION_STORAGE_KEY = 'massa_subventions_v5';
+const SUBVENTION_STORAGE_KEY = 'massa_subventions_v6';
 
 export const SubventionModel = {
     cleanLegacyData() {
@@ -9,6 +9,7 @@ export const SubventionModel = {
             localStorage.removeItem('biougra_subventions_v2');
             localStorage.removeItem('biougra_subventions_v3');
             localStorage.removeItem('biougra_subventions_v4');
+            localStorage.removeItem('massa_subventions_v5'); // contenait des noms, CIN et téléphones d'exemple
         } catch (e) {}
     },
 
@@ -38,13 +39,6 @@ export const SubventionModel = {
                     annualRef: "2026/01",
                     amount: 90000,
                     progress: 100,
-                    president: "إبراهيم إدلعرب",
-                    bureauMembers: [
-                        { role: "الرئيس", name: "إبراهيم إدلعرب", cin: "JB140293", phone: "0661234567" },
-                        { role: "نائب الرئيس", name: "عمر باحسين", cin: "JB283910", phone: "0662345678" },
-                        { role: "الكاتب العام", name: "الحسين إدبوش", cin: "JB392817", phone: "0663456789" },
-                        { role: "أمين المال", name: "علي أشنكلي", cin: "JB482910", phone: "0664567890" }
-                    ],
                     pvNumber: "محضر دورة المجلس الجماعي - مقرر عدد 18/2026",
                     projectSupported: "توفير خدمات النقل المدرسي اليومي لأكثر من 850 تلميذاً وتلميذة بمختلف الدواوير للثانويات والإعداديات"
                 },
@@ -59,13 +53,6 @@ export const SubventionModel = {
                     annualRef: "2026/02",
                     amount: 80000,
                     progress: 100,
-                    president: "محمد أوعزيز",
-                    bureauMembers: [
-                        { role: "الرئيس", name: "محمد أوعزيز", cin: "JB201928", phone: "0665123456" },
-                        { role: "نائب الرئيس", name: "الحسن أرويش", cin: "JB392019", phone: "0666234567" },
-                        { role: "الكاتب العام", name: "أحمد أعدي", cin: "JB402918", phone: "0667345678" },
-                        { role: "أمين المال", name: "عبد العزيز بن الطالب", cin: "JB592019", phone: "0668456789" }
-                    ],
                     pvNumber: "محضر دورة المجلس الجماعي - مقرر عدد 19/2026",
                     projectSupported: "التكفل بالإيواء والإطعام والمواكبة التربوية لـ 160 نزيلاً ونزيلة من أبناء الأسر الهشة بالدواوير النائية"
                 },
@@ -80,13 +67,6 @@ export const SubventionModel = {
                     annualRef: "2026/03",
                     amount: 60000,
                     progress: 90,
-                    president: "الحسين بداز",
-                    bureauMembers: [
-                        { role: "الرئيس", name: "الحسين بداز", cin: "JB304918", phone: "0669123456" },
-                        { role: "نائب الرئيس", name: "سعيد بلعيد", cin: "JB492018", phone: "0670234567" },
-                        { role: "الكاتب العام", name: "إدريس بوحسون", cin: "JB582910", phone: "0671345678" },
-                        { role: "أمين المال", name: "كمال أيت الطالب", cin: "JB672819", phone: "0672456789" }
-                    ],
                     pvNumber: "محضر دورة المجلس الجماعي - مقرر عدد 20/2026",
                     projectSupported: "تأطير مدرسة كرة القدم للفئات الصغرى وتدبير مشاركة الفريق الأول بالملعب الجماعي بسيدي عبو"
                 },
@@ -101,13 +81,6 @@ export const SubventionModel = {
                     annualRef: "2026/04",
                     amount: 45000,
                     progress: 85,
-                    president: "رشيد أوبلا",
-                    bureauMembers: [
-                        { role: "الرئيس", name: "رشيد أوبلا", cin: "JB782910", phone: "0673123456" },
-                        { role: "نائبة الرئيس", name: "نعيمة آيت بي", cin: "JB892019", phone: "0674234567" },
-                        { role: "الكاتب العام", name: "ياسين المنصوري", cin: "JB901928", phone: "0675345678" },
-                        { role: "أمين المال", name: "فاطمة بوزيد", cin: "JB120938", phone: "0676456789" }
-                    ],
                     pvNumber: "محضر دورة المجلس الجماعي - مقرر عدد 21/2026",
                     projectSupported: "تنظيم قوافل طبية متعددة التخصصات (طب العيون، السكري، وصحة الأم والطفل) بالمركز والدواوير"
                 },
@@ -122,13 +95,6 @@ export const SubventionModel = {
                     annualRef: "2026/05",
                     amount: 40000,
                     progress: 80,
-                    president: "الحسين إدبوش",
-                    bureauMembers: [
-                        { role: "الرئيس", name: "الحسين إدبوش", cin: "JB239401", phone: "0677123456" },
-                        { role: "نائب الرئيس", name: "عمر أفينو", cin: "JB348291", phone: "0678234567" },
-                        { role: "الكاتب العام", name: "لحسن بوالزيت", cin: "JB459102", phone: "0679345678" },
-                        { role: "أمينة المال", name: "خديجة أنجار", cin: "JB560293", phone: "0680456789" }
-                    ],
                     pvNumber: "محضر دورة المجلس الجماعي - مقرر عدد 22/2026",
                     projectSupported: "تنظيم مهرجان التراث الواحاتي لماسة ومعارض الصناعة التقليدية والتعريف بالمواقع الأثرية"
                 },
@@ -143,13 +109,6 @@ export const SubventionModel = {
                     annualRef: "2026/06",
                     amount: 50000,
                     progress: 100,
-                    president: "أحمد أعدي",
-                    bureauMembers: [
-                        { role: "الرئيس", name: "أحمد أعدي", cin: "JB671203", phone: "0681123456" },
-                        { role: "نائب الرئيس", name: "محمد كراج", cin: "JB782314", phone: "0682234567" },
-                        { role: "الكاتب العام", name: "إبراهيم إدلعرب", cin: "JB893425", phone: "0683345678" },
-                        { role: "أمين المال", name: "مبارك بيجديكن", cin: "JB904536", phone: "0684456789" }
-                    ],
                     pvNumber: "محضر دورة المجلس الجماعي - مقرر عدد 23/2026",
                     projectSupported: "صيانة المضخات وتأهيل الخزان المائي وشبكة التوزيع الداخلية لخدمة أزيد من 1,470 نسمة بدوار تسنولت"
                 }

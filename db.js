@@ -5,11 +5,11 @@ import { PublicationModel } from './js/models/PublicationModel.js?v=70.0';
 import { EventModel } from './js/models/EventModel.js?v=70.0';
 import { BrandingModel } from './js/models/BrandingModel.js?v=72.0';
 import { VideoModel } from './js/models/VideoModel.js?v=70.0';
-import { ComplaintModel } from './js/models/ComplaintModel.js?v=70.0';
+import { ComplaintModel } from './js/models/ComplaintModel.js?v=71.0';
 import { ServiceModel } from './js/models/ServiceModel.js?v=70.0';
 import { MandateModel } from './js/models/MandateModel.js?v=70.0';
 import { SynthesisReportModel } from './js/models/SynthesisReportModel.js?v=70.0';
-import { SubventionModel } from './js/models/SubventionModel.js?v=70.0';
+import { SubventionModel } from './js/models/SubventionModel.js?v=71.0';
 import { PollModel } from './js/models/PollModel.js?v=70.0';
 
 // Init models
