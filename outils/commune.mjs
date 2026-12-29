@@ -99,7 +99,7 @@ function fabriquer() {
 
     // 1. Fichiers communs (liste fermée : rien de nouveau ne part sans être écrit ici ou dans commune.json).
     const partages = ['app.js', 'db.js', 'fetes.js', 'i18n.js', 'pages.js', 'style.css', 'moroccan-suite.css', 'pages.css',
-        'index.html', 'data/calendrier.json', 'js', 'relais/api.php', 'assets'];
+        'index.html', 'data/calendrier.json', 'js', 'relais/api.php', 'relais/.htaccess', 'assets'];
     const exclus = new Set(C.exclure || []);
     const surs = C.garderAssets.map(a => 'assets/' + a);
     for (const p of partages) {

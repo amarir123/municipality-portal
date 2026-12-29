@@ -62,6 +62,7 @@ rm -rf "$TMP/site/deploy" "$TMP/site/communes" "$TMP/site/outils" "$TMP/site/rel
 find "$TMP/site" -maxdepth 1 \( -name '*.md' -o -name '*.docx' -o -name '*.mp4' \) -exec rm -f {} +
 cp deploy/robots.txt "$TMP/site/robots.txt"
 echo "$REV" > "$TMP/site/version.txt"
+[ -f "$TMP/site/relais/.htaccess" ] || { echo "relais/.htaccess manque : config.php ne serait pas protégé."; exit 1; }
 echo "Commune $COMMUNE : $DIR, port $PORT, $NOMS"
 # ESSAI=1 : tout préparer et contrôler, sans rien envoyer.
 [ -z "${ESSAI:-}" ] || { (cd "$TMP/site" && find . -type f | wc -l && ls); exit 0; }
